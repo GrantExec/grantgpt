@@ -33,7 +33,7 @@ For an update that spans both repositories, link the two PRs and check the insta
 
 ## Pull requests
 
-Use the platform title format, for example `fix(packaging): preserve the QA endpoint (GEP-2326)`. Use a code area for the scope and put applicable Jira keys at the end. Main accepts squash merges with the PR title as the commit subject. The merge rules require a fresh approval, resolved review threads, and passing title and package checks.
+Use the platform title format, for example `fix(packaging): preserve the QA endpoint (GEP-2326)`. Use a code area for the scope and put applicable Jira keys at the end, for example `(GEP-2326, FAC-14)`. The validator checks placement for GEP, FAC, ROBO and COM tickets. Technical identifiers such as `UTF-8` and `SHA-256` can appear in the summary. Main accepts squash merges with the PR title as the commit subject. The merge rules require a fresh approval, resolved review threads, and passing title and package checks.
 
 Codex reviews are managed in [shared repository settings](https://chatgpt.com/settings/code-review/repositories/github-1478799212). Use `@codex review` for another pass. Claude reviews PRs on open, updates and ready-for-review, and responds to `@claude` mentions once its workflow is on main. Both Claude workflows use the repository Actions secret `CLAUDE_CODE_OAUTH_TOKEN`. Reviewers use [AGENTS.md](AGENTS.md) for package-specific guidance.
 

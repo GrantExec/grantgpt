@@ -32,7 +32,9 @@ TITLE_PATTERN = re.compile(
 )
 RAW_SCOPE_PATTERN = re.compile(rf"^({'|'.join(ALLOWED_TYPES)})\((?P<scope>[^)]+)\)")
 ISSUE_KEY = r"[A-Z][A-Z0-9]+-\d+"
-ISSUE_KEY_PATTERN = re.compile(rf"\b{ISSUE_KEY}\b", re.IGNORECASE)
+# Only known project keys are unambiguous in free text (e.g. SHA-256 is a digest).
+# The explicit suffix below also accepts tickets from other Jira projects.
+PROJECT_TICKET = re.compile(r"\b(?:GEP|FAC|ROBO|COM)-[0-9]+\b", re.IGNORECASE)
 ISSUE_SUFFIX_PATTERN = re.compile(rf" \((?P<keys>{ISSUE_KEY}(?:, {ISSUE_KEY})*)\)$")
 
 
@@ -49,27 +51,26 @@ def validate_title(title: str) -> list[str]:
     if match is None:
         raw_scope_match = RAW_SCOPE_PATTERN.match(title)
         raw_scope = raw_scope_match.group("scope") if raw_scope_match else ""
-        if ISSUE_KEY_PATTERN.fullmatch(raw_scope):
+        if PROJECT_TICKET.fullmatch(raw_scope):
             errors.append(
                 "Jira keys belong in the trailing title suffix, not the Conventional Commit scope."
             )
         errors.append("Use '<type>(<code-area>): <summary>' with a lowercase code-area scope.")
         return errors
 
-    issue_keys = ISSUE_KEY_PATTERN.findall(title)
-    if not issue_keys:
+    if not PROJECT_TICKET.search(title):
         return errors
 
     suffix_match = ISSUE_SUFFIX_PATTERN.search(title)
     if suffix_match is None:
         errors.append(
-            "Place Jira keys as a final suffix, for example "
+            "Place Jira keys as a final suffix using uppercase project keys, for example "
             "'fix(admin): summary (GEP-1234, GEP-5678)'."
         )
         return errors
 
     title_without_suffix = title[: suffix_match.start()]
-    if ISSUE_KEY_PATTERN.search(title_without_suffix):
+    if PROJECT_TICKET.search(title_without_suffix):
         errors.append("Jira keys must only appear in the final parenthetical suffix.")
 
     return errors
