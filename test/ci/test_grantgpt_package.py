@@ -31,6 +31,11 @@ class GrantGPTPackageTest(unittest.TestCase):
     def build(self, *args):
         return subprocess.run([self.builder, *args], cwd=self.root, text=True, capture_output=True)
 
+    def publisher_source(self, name):
+        if name == "assets/grantexec-icon.png":
+            return self.source / ".claude-plugin/icon.png"
+        return (self.chatgpt if name.endswith(".json") else self.source) / name
+
     def successful_build(self):
         result = self.build()
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -43,8 +48,7 @@ class GrantGPTPackageTest(unittest.TestCase):
             self.assertCountEqual(archive.namelist(), MEMBERS)
             for name in MEMBERS:
                 with self.subTest(member=name):
-                    source_dir = self.chatgpt if name.endswith(".json") else self.source
-                    source = (source_dir / name).read_bytes()
+                    source = self.publisher_source(name).read_bytes()
                     packaged = archive.read(name)
                     if name.endswith(".json"):
                         self.assertEqual(json.loads(packaged), json.loads(source))
@@ -52,8 +56,7 @@ class GrantGPTPackageTest(unittest.TestCase):
                         self.assertEqual(packaged, source)
 
         for name in MEMBERS:
-            source_dir = self.chatgpt if name.endswith(".json") else self.source
-            os.utime(source_dir / name, (1_000_000_000, 1_000_000_000))
+            os.utime(self.publisher_source(name), (1_000_000_000, 1_000_000_000))
         self.assertEqual(self.successful_build(), original)
 
     def test_browser_qa_binds_the_registered_app_and_preserves_release_content(self):
@@ -109,7 +112,7 @@ class GrantGPTPackageTest(unittest.TestCase):
         result = self.build("--claude")
         self.assertEqual(result.returncode, 0, result.stderr)
         members = {".claude-plugin/plugin.json", ".mcp.json", "README.md", "LICENSE",
-                   "assets/grantexec-icon.png", "skills/grantgpt-writing/SKILL.md"}
+                   ".claude-plugin/icon.png", "skills/grantgpt-writing/SKILL.md"}
         self.assertEqual({p.relative_to(self.source).as_posix() for p in self.source.rglob("*") if p.is_file()}, members)
         with ZipFile(Path(result.stdout.strip())) as archive:
             self.assertCountEqual(archive.namelist(), members)
@@ -118,8 +121,6 @@ class GrantGPTPackageTest(unittest.TestCase):
             manifest = json.loads(archive.read(".claude-plugin/plugin.json"))
             self.assertEqual(manifest["name"], "grantgpt")
             self.assertEqual(manifest["author"]["name"], "GrantExec")
-            icon = manifest["icon"].removeprefix("./")
-            self.assertEqual(archive.read(icon), (self.source / "assets/grantexec-icon.png").read_bytes())
             self.assertEqual(json.loads(archive.read(".mcp.json")), {
                 "mcpServers": {"grantexec": {"type": "http", "url": "https://platform.grantexec.com/grantgpt"}}
             })

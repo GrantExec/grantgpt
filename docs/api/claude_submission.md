@@ -8,7 +8,7 @@ At package preparation, this account could open both submission forms, had zero 
 
 ## Candidate and source
 
-The installable folder is [plugins/grantgpt](../../plugins/grantgpt/). It holds the Claude manifest, fixed remote connector, customer README, shared skill, icon, and bundle license. Run these checks from the repository root. Strict validation of directory listing fields requires Claude Code 2.1.281 or newer.
+The installable folder is [plugins/grantgpt](../../plugins/grantgpt/). It holds the Claude manifest, fixed remote connector, customer README, shared skill, icon, and bundle license. From the repository root run:
 
 ```sh
 python3 test/ci/test_grantgpt_package.py -v
@@ -30,7 +30,7 @@ The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits custo
 | Product and support | [Grant writing](https://grantexec.com/grant-writing) · [GrantExec support](https://grantexec.com/contact) |
 | Documentation | [GrantGPT customer README](https://github.com/GrantExec/grantgpt/tree/main/plugins/grantgpt#readme) |
 | Privacy and terms | [Euna privacy policy](https://eunasolutions.com/privacy-policy/) · [GrantExec terms](https://grantexec.com/terms-and-conditions) |
-| Connector icon | [GrantExec icon](../../plugins/grantgpt/assets/grantexec-icon.png) |
+| Connector icon | [GrantExec icon](../../plugins/grantgpt/.claude-plugin/icon.png) |
 
 1. Confirm that the GitHub identity linked to this Claude account can push to the chosen release repository. For a private submission source, check the Claude GitHub App's repository access and review the portal's source-upload terms.
 2. Test the customer journey in Claude using the exact production connector and a designated QA account. Confirm a guest preview, the scopes shown at sign-in, and the first saved match against the same profile in GrantExec. An existing connection to the legacy customer endpoint cannot establish this. Run the connector's remaining tool checks under the appropriate authorized identities.

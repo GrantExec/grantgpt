@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins/grantgpt"
 CHATGPT = ROOT / "plugins/chatgpt"
-ICON = "assets/grantexec-icon.png"
+ICON = ".claude-plugin/icon.png"
 SKILL = "skills/grantgpt-writing/SKILL.md"
 CLAUDE_CONFIG = (".claude-plugin/plugin.json", ".mcp.json")
 
@@ -35,7 +35,7 @@ def configure_browser_qa(files, manifest, app_id, guest):
 
 
 def build(browser_qa_app=None, guest=False):
-    files = {ICON: (SOURCE / ICON).read_bytes()}
+    files = {"assets/grantexec-icon.png": (SOURCE / ICON).read_bytes()}
     # Keep the release JSON representation stable across editor formatters.
     for name in ("mcp.json", "plugin.json"):
         value = json.loads((CHATGPT / name).read_bytes())
