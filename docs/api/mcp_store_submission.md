@@ -1,14 +1,6 @@
-# MCP Store Submission Readiness
+# GrantGPT® plugin release guide
 
-GrantExec supports remote MCP connector submission for both public connector paths under the configured `BASE_URL`.
-Production uses `BASE_URL=https://platform.grantexec.com`.
-
-```text
-https://platform.grantexec.com/mcp
-https://platform.grantexec.com/grantgpt
-```
-
-Both paths route through the same role-aware MCP facade. Unauthenticated requests receive the lead-preview catalog, while authenticated requests route to customer, sales, or platform-agent tools based on the OAuth user.
+Build and rehearse the ChatGPT package in this repository. GrantExec Platform operates the remote MCP service and manages OAuth, the reviewer account, and routing from the grant toolbar.
 
 ## GrantGPT plugin releases
 
@@ -28,7 +20,7 @@ The ChatGPT package combines the [ChatGPT manifests](../../plugins/chatgpt/) wit
 
 **Submitted baseline.** The November 25, 2026 upload was version `1.3.1`, SHA-256 `5084b1086df400c147fdf33952eaeb967739ddb57bed5fd4f5fe17ee94a79cd7`. Rebuilding at [the submitted source revision](https://github.com/GrantExec/grantexec-platform/tree/b93aeb998188b301beef803b82a514f1a4ee8566/plugins/grantgpt) reproduces all four submitted files byte for byte. The ZIP itself has a different checksum because the builder standardizes archive metadata and stores files without compression.
 
-The 1.3.2 candidate updates the listing copy and task routing. A platform deployment and a publisher submission are separate releases. See the [customer journeys and product acceptance guide](grantgpt_customer_journeys.md) for the copy owners, test paths and marketing handoff.
+Use the version in the [publisher manifest](../../plugins/chatgpt/plugin.json) when preparing a candidate. Verify the [customer journeys](grantgpt_customer_journeys.md) before uploading it.
 
 ### Install and test an iteration privately in ChatGPT
 
@@ -51,7 +43,7 @@ Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the 
 
    The command prints `tmp/grantgpt-<version>-browser-qa.zip`. It preserves the release skill, icon, starter prompts and customer copy, labels the private listing with the version, and replaces the publisher MCP declaration and review metadata with a hosted app reference. The private manifest explicitly points `extensions.com.openai.apps` at `./.app.json`. The publisher ZIP keeps its production endpoint and reviewer cases. Upload only the publisher ZIP to the submission dashboard.
 
-4. In **Plugins**, choose **Add → Upload plugin archive**, select the browser QA ZIP and click **Add plugin**. Check the version and starter prompts, click **Install plugin**, and confirm the listing offers **Try in chat**. Save this private package's listing URL. For subsequent releases, use **More actions → Upload new version** on the existing private listing and supply the ZIP with an incremented manifest version. ChatGPT rejects a duplicate package name on first import and a same-version replacement on update. The guest and connected QA listings can coexist. Each has its own `Plugin_…` ID. Use that exact ID for test deep links. A local Rails test of connected launches also needs the verified local authorization and matching callback described below.
+4. In **Plugins**, choose **Add → Upload plugin archive**, select the browser QA ZIP and click **Add plugin**. Check the version and starter prompts, click **Install plugin**, and confirm the listing offers **Try in chat**. Save this private package's listing URL. For subsequent releases, use **More actions → Upload new version** on the existing private listing and supply the ZIP with an incremented manifest version. ChatGPT rejects a duplicate package name on first import and a same-version replacement on update. The guest and connected QA listings can coexist. Each has its own `Plugin_…` ID. Use that exact ID for test deep links. For the platform side of a launch rehearsal, see [Grant-specific launches](#grant-specific-launches-gep-2326).
 
    For a genuine guest test in a workspace that already has GrantExec consent, use a separate private hosted staging connection. Choose **Use without an account** on that connection. The guest build has a distinct name and output path so it can be installed alongside the connected build:
 
@@ -84,7 +76,7 @@ For a return-to-chat test, sign in to staging as the customer who just completed
 
 Also run the [full profile example](grantgpt_customer_journeys.md#what-carries-from-chat-into-signup) as ordinary prose in the installed plugin. Compare what the customer said, `data.profile_fields` returned by `start_onboarding_handoff`, and the selected values on the form reached from that chat's link. The response lists the actual saved form defaults. `captured_fields` lists the original answer keys and can include information that still needs clarification. For a list of cities or counties, check that the form shows a separate selection for each place. Edit one value, save, and reopen the profile.
 
-For the paid toolbar check, open a grant with a paid QA profile whose user has no authorization for the listing. Confirm **Connect GrantGPT® to ChatGPT** opens the intended listing. If ChatGPT already has a different QA account connected, use **Connect another account** in the hosted connection's settings. Check the profiles on the consent screen, authorize the intended account, and return to the expanded grant without reloading the page. Launch a writing task and verify its grant ID and profile ID in both the new chat and the resulting answer.
+For the paid toolbar check, open a grant with a paid QA profile whose user has no authorization for the listing. Confirm **Connect GrantGPT® to ChatGPT** opens the intended listing. If ChatGPT already has a different QA account connected, use **Connect another account** in the hosted connection's settings. Check the profiles on the consent screen, authorize the intended account, and return to the expanded grant without reloading the page. Launch a writing task and verify the grant and profile IDs in the prompt and tool activity, then check that the answer applies to the selected applicant.
 
 On November 30, 2026, the public staging MCP carried all 20 editable fields to signup. A tester changed the grant minimum from $50,000 to $25,000, saved, and reopened the profile. All 20 values matched the reviewed form, including private foundations as the sole funding source. A second tester skipped clarification, saw blank applicant type and headquarters, and completed those details on the website. The private 1.3.3 guest plugin then authorized the first profile and returned its ID and The Daniels Fund Grants Program. The grant also appeared among the profile’s 15 website matches. The signup links for these two cases came from direct public MCP calls. See the [QA record](https://grantexec-team.atlassian.net/browse/GEP-2326?focusedCommentId=18090) for the acceptance status of additional ChatGPT and toolbar checks.
 
@@ -99,67 +91,10 @@ On November 29, 2026 we installed the [connected QA listing](https://chatgpt.com
 
 ### Grant-specific launches (GEP-2326)
 
-Paid customers see **Connect GrantGPT® to ChatGPT** until their GrantExec user authorizes the configured ChatGPT client. Customers who installed GrantGPT as guests also see this button. Selecting it opens ChatGPT in a new tab. Returning refreshes the expanded grant row and exposes the writing menu when authorization exists. GrantExec matches the OAuth application's exact registered callback, the user's refreshable, unrevoked authorization, the local `/grantgpt` resource and the read scope. This records a GrantExec authorization. ChatGPT selects its own active account and workspace.
+The platform builds launch links and checks profile access. This repository supplies the listing and the skill that handles the incoming task. Verify the chosen grant, profile, and hosted connection in the installed plugin. For toolbar states and acceptance criteria, see the [platform launch baseline](https://github.com/GrantExec/grantexec-platform/blob/a28eea677260e0d2f13d89dedcfb97e4da969d78/docs/api/grantgpt_customer_journeys.md#start-on-a-grant).
 
-The toolbar’s **GrantGPT®** button opens one menu headed **Continue in ChatGPT**. **Write with GrantGPT®** starts a general chat for the selected grant. A divider separates it from nine workflows grouped under **Assess the opportunity**, **Prepare an application**, and **Work with a draft**. On desktop, each group opens a submenu. On mobile, it expands in place. Each shortcut opens the ChatGPT plugin listing in a new tab with `?install&prompt=<URL-encoded task>`. With the release QA plugin installed, ChatGPT opened an unsent draft with the plugin selected and the custom prompt filled in. The task names the hosted GrantExec connection and includes the grant title, external ID, and profile ID. When multiple QA connectors were available, generic prompts sometimes selected a different profile through an older connector. Naming the hosted connection in the tested launch resolved this in the rehearsal; confirm the actual tool activity in each target workspace. The platform checks profile membership and plan access before redirecting. ChatGPT owns workspace selection, plugin installation, and account connection.
+## Submission handoff
 
-The Grant Writing button, newly generated PDF links, and the grant analysis template all use the configured listing without a workflow prompt. Previously downloaded PDFs retain their original URLs.
+Prepare reviewer prompts, public links, data handling details, and expected results using the [submission packet](mcp_submission_packet.md). Keep credentials in the approved password manager and enter them in the provider’s private reviewer fields.
 
-Local development defaults to the private staging QA listing and its verified callback. Local OAuth records drive the local toolbar. Authorizing against staging updates staging only.
-
-For rollout, set `GRANTGPT_PLUGIN_ID` to the ID from the **published ChatGPT listing URL** and `GRANTGPT_OAUTH_REDIRECT_URI` to the exact registered OAuth callback verified by authorizing a test customer with that listing. Confirm it differs from unrelated ChatGPT connectors. If the hosted connection has a different display name than GrantGPT, set `GRANTGPT_CONNECTION_NAME` to its verified name so the workflow prompt identifies the intended tool source. With only the listing ID configured, the button reads **Open GrantGPT®** and opens the listing. Environments without a listing ID keep the custom GPT link. Verify the published link with an installed account and a first-time account, including whether the prompt survives sign-in and installation. Treat this web URL behavior as an observed integration and repeat the check when ChatGPT changes.
-
-## Store Controls
-
-Before submitting to an MCP app store, verify these controls in the target environment:
-
-- Tool descriptors include a human `title` and explicit `annotations`.
-- Read tools set `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: true`.
-- Write or action tools set `readOnlyHint: false`, `destructiveHint: false`, `idempotentHint: false`, and `openWorldHint: true` unless a future destructive tool intentionally changes the destructive annotation.
-- MCP requests with an unexpected `Origin` header are rejected. Configure production browser/client origins with `MCP_ALLOWED_ORIGINS`; do not rely on `MCP_SKIP_ORIGIN_CHECK` outside local development or test.
-- Tool inputs must come from explicit tool arguments. Descriptors should not instruct tools to read hidden Claude conversation context or transcripts.
-- Pass-through integrations must call only Euna-owned or GrantExec-owned hosts. `MCP_ALLOWED_OUTBOUND_HOSTS` allows additional comma-separated owned hosts, and the host from `BASE_URL` is included automatically.
-- `/.well-known/openai-apps-challenge` returns the exact value configured in `OPENAI_APPS_CHALLENGE` as plain text, and returns `404 Not Found` when `OPENAI_APPS_CHALLENGE` is unset or blank.
-- The challenge path is exempt from Rack::Attack's browser-user-agent heuristics. Store domain-verification fetchers are automated HTTP clients, and a blocked fetch fails verification with a `403` that does not indicate the real cause. Verify with a non-browser client, for example `curl -sS https://platform.grantexec.com/.well-known/openai-apps-challenge`, and not only from a browser.
-
-## Environment
-
-Production/staging store-review environments should set:
-
-```text
-BASE_URL=https://platform.grantexec.com
-MCP_ALLOWED_ORIGINS=https://claude.ai,https://chatgpt.com,https://chat.openai.com
-MCP_ALLOWED_OUTBOUND_HOSTS=grantexec.com
-OPENAI_APPS_CHALLENGE=openai-domain-verification=<provided-token>
-```
-
-Add Euna Grants API hosts to `MCP_ALLOWED_OUTBOUND_HOSTS` only when they are owned by Euna and are required for review. The allowlist accepts exact hosts and subdomains of configured hosts.
-
-Prepare the public submission notes from the durable packet in [`mcp_submission_packet.md`](mcp_submission_packet.md).
-
-## Reviewer HITL Checklist
-
-The reviewer account and demo data are intentionally handled as a manual launch-readiness task:
-
-- Create `reviewer@grantexec.com`.
-- Disable MFA for that user during review.
-- Confirm and unlock the account.
-- Add the user to a demo profile with data that returns real tool responses.
-- Seed representative saved grants, prospects, profile optimization data, and any Euna Grants installation expected to work during review.
-- Install and authorize the connector from each store-review client using `/mcp` or `/grantgpt`.
-- Run `tools/list`, one lead preview, one authenticated customer read, and any sales/platform-agent flow included in the submission notes.
-
-## Verification
-
-Related automated coverage:
-
-```bash
-bin/test test/mcp/mcp_store_readiness_test.rb \
-  test/controllers/openai_apps_challenge_controller_test.rb \
-  test/mcp/grantexec_mcp_app_test.rb \
-  test/mcp/admin_mcp_app_test.rb \
-  test/mcp/sales_mcp_app_test.rb \
-  test/mcp/customer_mcp_app_test.rb
-```
-
-Manual verification is still required for the live reviewer account, installed client OAuth consent, and client-specific store review screens.
+Platform operators own domain verification, environment settings, reviewer account provisioning, and server-side checks. Confirm these with the operator for the environment under review. [Platform store controls](https://github.com/GrantExec/grantexec-platform/blob/main/docs/api/mcp_store_submission.md#store-controls) · [Customer MCP endpoint and authentication](https://github.com/GrantExec/grantexec-platform/blob/main/docs/api/customer_mcp.md)

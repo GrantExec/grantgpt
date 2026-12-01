@@ -16,9 +16,9 @@ claude plugin validate --strict plugins/grantgpt
 bin/package-grantgpt --claude
 ```
 
-The ZIP is for installation testing. Edit the plugin in this private repository and export the reviewed installable folder into the root of [GrantExec/grantgpt-claude](https://github.com/GrantExec/grantgpt-claude). For the 1.0.0 directory submission, use that public repository, leave the plugin path empty, and enter `v1.0.0` as the tracked tag.
+The ZIP is for installation testing. For the directory submission use repository `GrantExec/grantgpt`, plugin path `plugins/grantgpt`, and tracked tag `v1.0.0`. ChatGPT and Claude share one source repository and release independently.
 
-The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits customers to install and use the Claude bundle for their own or an authorized organization's grant work. The private repository's root license applies separately.
+The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits customers to install and use the Claude bundle for their own or an authorized organization's grant work. The repository's root license applies separately.
 
 ## Directory entries
 
@@ -28,7 +28,7 @@ The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits custo
 | Connector server | `https://platform.grantexec.com/grantgpt` (one fixed URL) |
 | Sign-in | OAuth when the server asks. Guests can preview grants. Account-scoped tools require user consent. |
 | Product and support | [Grant writing](https://grantexec.com/grant-writing) · [GrantExec support](https://grantexec.com/contact) |
-| Documentation | [GrantGPT customer README](https://github.com/GrantExec/grantgpt-claude/blob/v1.0.0/README.md) |
+| Documentation | [GrantGPT customer README](https://github.com/GrantExec/grantgpt/blob/v1.0.0/plugins/grantgpt/README.md) |
 | Privacy and terms | [Euna privacy policy](https://eunasolutions.com/privacy-policy/) · [GrantExec terms](https://grantexec.com/terms-and-conditions) |
 | Connector icon | [GrantExec icon](../../plugins/grantgpt/assets/grantexec-icon.png) |
 
