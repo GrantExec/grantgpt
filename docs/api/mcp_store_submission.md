@@ -4,7 +4,7 @@ Build and rehearse the ChatGPT package in this repository. GrantExec Platform op
 
 ## GrantGPT plugin releases
 
-The [GrantGPT source directory](../../plugins/grantgpt/) contains the files uploaded to the [GrantExec publisher dashboard](https://platform.openai.com/plugins/manage/plugin_asdk_app_6b0757d74b588191ad2b3ea7ce2fa414).
+The ChatGPT package combines the [ChatGPT manifests](../../plugins/chatgpt/) with the [shared skill and icon](../../plugins/grantgpt/). Upload the resulting archive to the [GrantExec publisher dashboard](https://platform.openai.com/plugins/manage/plugin_asdk_app_6b0757d74b588191ad2b3ea7ce2fa414). For Claude, follow the [directory submission runbook](claude_submission.md).
 
 | File                               | What it controls                                                                                                     |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -20,13 +20,13 @@ The [GrantGPT source directory](../../plugins/grantgpt/) contains the files uplo
 
 **Submitted baseline.** The November 25, 2026 upload was version `1.3.1`, SHA-256 `5084b1086df400c147fdf33952eaeb967739ddb57bed5fd4f5fe17ee94a79cd7`. Rebuilding at [the submitted source revision](https://github.com/GrantExec/grantexec-platform/tree/b93aeb998188b301beef803b82a514f1a4ee8566/plugins/grantgpt) reproduces all four submitted files byte for byte. The ZIP itself has a different checksum because the builder standardizes archive metadata and stores files without compression.
 
-Use the version in the [publisher manifest](../../plugins/grantgpt/plugin.json) when preparing a candidate. Verify the [customer journeys](grantgpt_customer_journeys.md) before uploading it.
+Use the version in the [publisher manifest](../../plugins/chatgpt/plugin.json) when preparing a candidate. Verify the [customer journeys](grantgpt_customer_journeys.md) before uploading it.
 
 ### Install and test an iteration privately in ChatGPT
 
 Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the existing publisher version and older QA installations available while reviewing the candidate.
 
-1. Edit the listing and reviewer scenarios in `plugins/grantgpt/plugin.json`, bump its version, and edit the writing skill if the behavior changes. Build the publisher archive and run the package tests:
+1. Edit the listing and reviewer scenarios in `plugins/chatgpt/plugin.json`, bump its version, and edit the writing skill if the behavior changes. Build the publisher archive and run the package tests:
 
    ```sh
    bin/package-grantgpt

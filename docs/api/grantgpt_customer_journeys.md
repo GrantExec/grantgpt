@@ -10,7 +10,7 @@ Use these checks with an installed candidate and synthetic QA data. Inspect the 
 | Get a submission checklist | Launch the checklist for New Jersey Small Cities CDBG. Verify seven checklist columns, references to the official notice, and the Public Facilities deadline. |
 | Review a missing draft | Launch draft review without an attachment. Expect a request for the draft before scoring. |
 
-Edit listing copy in the [plugin manifest](../../plugins/grantgpt/plugin.json) and assistant behavior in the [writing skill](../../plugins/grantgpt/skills/grantgpt-writing/SKILL.md). The platform owns the workflow menu, launch prompts, profile fields, signup persistence, and marketing handoff. [GEP-2326 platform acceptance baseline](https://github.com/GrantExec/grantexec-platform/blob/a28eea677260e0d2f13d89dedcfb97e4da969d78/docs/api/grantgpt_customer_journeys.md) · [Product QA record](https://grantexec-team.atlassian.net/browse/GEP-2326?focusedCommentId=18090)
+Edit listing copy in the [plugin manifest](../../plugins/chatgpt/plugin.json) and assistant behavior in the [writing skill](../../plugins/grantgpt/skills/grantgpt-writing/SKILL.md). The platform owns the workflow menu, launch prompts, profile fields, signup persistence, and marketing handoff. [GEP-2326 platform acceptance baseline](https://github.com/GrantExec/grantexec-platform/blob/a28eea677260e0d2f13d89dedcfb97e4da969d78/docs/api/grantgpt_customer_journeys.md) · [Product QA record](https://grantexec-team.atlassian.net/browse/GEP-2326?focusedCommentId=18090)
 
 ### What carries from chat into signup
 

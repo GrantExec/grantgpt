@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GrantGPT ChatGPT publisher archive or a private QA archive."""
+"""Package GrantGPT for ChatGPT, Claude, or private QA."""
 
 import argparse
 import json
@@ -10,12 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins/grantgpt"
-FILES = (
-    "assets/grantexec-icon.png",
-    "mcp.json",
-    "plugin.json",
-    "skills/grantgpt-writing/SKILL.md",
-)
+CHATGPT = ROOT / "plugins/chatgpt"
+ICON = "assets/grantexec-icon.png"
+SKILL = "skills/grantgpt-writing/SKILL.md"
+CLAUDE_CONFIG = (".claude-plugin/plugin.json", ".mcp.json")
 
 
 def configure_browser_qa(files, manifest, app_id, guest):
@@ -37,11 +35,12 @@ def configure_browser_qa(files, manifest, app_id, guest):
 
 
 def build(browser_qa_app=None, guest=False):
-    files = {name: (SOURCE / name).read_bytes() for name in FILES}
+    files = {ICON: (SOURCE / ICON).read_bytes()}
     # Keep the release JSON representation stable across editor formatters.
     for name in ("mcp.json", "plugin.json"):
-        value = json.loads(files[name])
+        value = json.loads((CHATGPT / name).read_bytes())
         files[name] = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+    files[SKILL] = (SOURCE / SKILL).read_bytes()
 
     manifest = json.loads(files["plugin.json"])
     version = manifest["version"]
@@ -66,11 +65,15 @@ def build(browser_qa_app=None, guest=False):
 
 
 def build_claude_staging():
-    config = SOURCE / "claude-staging"
-    files = {name: (config / name).read_bytes() for name in (".claude-plugin/plugin.json", ".mcp.json")}
-    skill = "skills/grantgpt-writing/SKILL.md"
-    files[skill] = (SOURCE / skill).read_bytes()
+    config = ROOT / "plugins/claude-staging"
+    files = {name: (config / name).read_bytes() for name in CLAUDE_CONFIG}
+    files[SKILL] = (SOURCE / SKILL).read_bytes()
     write_archive(files, "grantgpt-claude-staging.zip")
+
+
+def build_claude():
+    files = {name: (SOURCE / name).read_bytes() for name in (*CLAUDE_CONFIG, "README.md", "LICENSE", ICON, SKILL)}
+    write_archive(files, "grantgpt-claude.zip")
 
 
 def write_archive(files, filename):
@@ -92,11 +95,14 @@ def write_archive(files, filename):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--claude", action="store_true", help="Build the production Claude bundle for install testing")
     group.add_argument("--claude-staging", action="store_true", help="Build the private Claude plugin for GrantExec staging")
     group.add_argument("--browser-qa-app", metavar="asdk_app_ID", help="Build a private ChatGPT web QA ZIP using this hosted app")
     group.add_argument("--guest-qa-app", metavar="asdk_app_ID", help="Build a separate QA listing for an unconnected staging session")
     args = parser.parse_args()
-    if args.claude_staging:
+    if args.claude:
+        build_claude()
+    elif args.claude_staging:
         build_claude_staging()
     else:
         build(args.guest_qa_app if args.guest_qa_app is not None else args.browser_qa_app, guest=args.guest_qa_app is not None)

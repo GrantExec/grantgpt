@@ -1,6 +1,6 @@
 # GrantGPT®
 
-GrantGPT brings GrantExec grant data and applicant profiles into a customer's AI assistant. This repository owns the assistant instructions, provider manifests, listing copy, reviewer scenarios, and release packages. The packager builds the ChatGPT publisher and private QA archives and the private Claude staging archive.
+GrantGPT brings GrantExec grant data and applicant profiles into a customer's AI assistant. This repository owns the assistant instructions, provider manifests, listing copy, reviewer scenarios, and release packages. The packager builds ChatGPT and Claude release packages and their private QA variants.
 
 ## Build and test
 
@@ -9,17 +9,20 @@ From the repository root, use Python 3.9 or newer. The packager and tests use th
 ```sh
 python3 -m unittest discover -s test/ci -p 'test_*.py'
 bin/package-grantgpt
+bin/package-grantgpt --claude
+bin/package-grantgpt --claude-staging
 ```
 
-The builder prints the path to `tmp/grantgpt-<version>.zip`. CI runs both commands on pull requests and pushes to main. To test against staging, build the connected or guest QA archive with its registered hosted app ID and install it in the private QA listing. [Build options and private installation](docs/api/mcp_store_submission.md#install-and-test-an-iteration-privately-in-chatgpt)
+The builder prints each ZIP path under `tmp/`. CI runs these commands on pull requests and pushes to main. To test against staging, build the connected or guest QA archive with its registered hosted app ID and install it in the private QA listing. [Build options and private installation](docs/api/mcp_store_submission.md#install-and-test-an-iteration-privately-in-chatgpt)
 
 ## Where to make a change
 
 | Change | Owner and entry point |
 | --- | --- |
-| ChatGPT listing, starters, version, reviewer cases | [Plugin manifest](plugins/grantgpt/plugin.json) |
+| ChatGPT listing, starters, version, reviewer cases | [Plugin manifest](plugins/chatgpt/plugin.json) |
+| Claude listing, connector, and license | [Installable plugin](plugins/grantgpt/) |
 | Assistant behavior and grant-writing instructions | [GrantGPT writing skill](plugins/grantgpt/skills/grantgpt-writing/SKILL.md) |
-| Production MCP connection bundled with ChatGPT | [MCP manifest](plugins/grantgpt/mcp.json) |
+| Production MCP connection bundled with ChatGPT | [MCP manifest](plugins/chatgpt/mcp.json) |
 | Archive contents and QA variants | [Packager](bin/package-grantgpt) and [package tests](test/ci/test_grantgpt_package.py) |
 | MCP tools, OAuth, signup, grant toolbar and launch prompts | [GrantExec Platform](https://github.com/GrantExec/grantexec-platform) |
 
@@ -29,6 +32,7 @@ For an update that spans both repositories, link the two PRs and check the insta
 
 - [Release guide](docs/api/mcp_store_submission.md) — build, rehearse, and submit a candidate. Includes the historical 1.3.1 submission reference.
 - [Customer journeys](docs/api/grantgpt_customer_journeys.md) — verify guest discovery, signup, and connected writing.
+- [Claude directory submission](docs/api/claude_submission.md) — prepare the production plugin and connector listings.
 - [Claude staging rehearsal](docs/api/claude_staging.md) — build and test the private Claude ZIP.
 - [Submission packet](docs/api/mcp_submission_packet.md) — prepare reviewer access, prompts, and evidence.
 
