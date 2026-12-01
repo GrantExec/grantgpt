@@ -85,6 +85,18 @@ class GrantGPTPackageTest(unittest.TestCase):
         self.assertNotEqual(manifests[0]["name"], manifests[1]["name"])
         self.assertEqual(manifests[0]["version"], manifests[1]["version"])
 
+    def test_claude_staging_packages_the_shared_skill_and_only_the_staging_connector(self):
+        result = self.build("--claude-staging")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        skill = "skills/grantgpt-writing/SKILL.md"
+        with ZipFile(Path(result.stdout.strip())) as archive:
+            self.assertCountEqual(archive.namelist(), [".claude-plugin/plugin.json", ".mcp.json", skill])
+            self.assertEqual(archive.read(skill), (self.source / skill).read_bytes())
+            self.assertEqual(json.loads(archive.read(".claude-plugin/plugin.json"))["name"], "grantgpt-staging")
+            self.assertEqual(json.loads(archive.read(".mcp.json")), {
+                "mcpServers": {"grantexec-staging": {"type": "http", "url": "https://staging.grantexec.com/grantgpt"}}
+            })
+
     def test_browser_qa_rejects_a_listing_id_in_place_of_a_hosted_app(self):
         result = self.build("--browser-qa-app", "Plugin_abc123")
         self.assertNotEqual(result.returncode, 0)
