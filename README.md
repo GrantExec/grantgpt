@@ -30,3 +30,11 @@ For an update that spans both repositories, link the two PRs and check the insta
 - [Release guide](docs/api/mcp_store_submission.md) — build, rehearse, and submit a candidate. Includes the historical 1.3.1 submission reference.
 - [Customer journeys](docs/api/grantgpt_customer_journeys.md) — verify guest discovery, signup, and connected writing.
 - [Submission packet](docs/api/mcp_submission_packet.md) — prepare reviewer access, prompts, and evidence.
+
+## Pull requests
+
+Use the platform title format, for example `fix(packaging): preserve the QA endpoint (GEP-2326)`. Use a code area for the scope and put applicable Jira keys at the end. Main accepts squash merges with the PR title as the commit subject. The merge rules require a fresh approval, resolved review threads, and passing title and package checks.
+
+Codex reviews are managed in [shared repository settings](https://chatgpt.com/settings/code-review/repositories/github-1478799212). Use `@codex review` for another pass. Claude reviews PRs on open, updates and ready-for-review, and responds to `@claude` mentions once its workflow is on main. Both Claude workflows use the repository Actions secret `CLAUDE_CODE_OAUTH_TOKEN`. Reviewers use [AGENTS.md](AGENTS.md) for package-specific guidance.
+
+Dependabot checks GitHub Actions weekly. Patch updates may queue for squash merge once the usual approvals and checks pass.
