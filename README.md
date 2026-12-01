@@ -1,6 +1,6 @@
 # GrantGPT®
 
-GrantGPT brings GrantExec grant data and applicant profiles into a customer's AI assistant. This repository owns the assistant instructions, provider manifests, listing copy, reviewer scenarios, and release packages. The current packager builds the ChatGPT publisher and private QA archives.
+GrantGPT brings GrantExec grant data and applicant profiles into a customer's AI assistant. This repository owns the assistant instructions, provider manifests, listing copy, reviewer scenarios, and release packages. The packager builds the ChatGPT publisher and private QA archives and the private Claude staging archive.
 
 ## Build and test
 
@@ -29,6 +29,7 @@ For an update that spans both repositories, link the two PRs and check the insta
 
 - [Release guide](docs/api/mcp_store_submission.md) — build, rehearse, and submit a candidate. Includes the historical 1.3.1 submission reference.
 - [Customer journeys](docs/api/grantgpt_customer_journeys.md) — verify guest discovery, signup, and connected writing.
+- [Claude staging rehearsal](docs/api/claude_staging.md) — build and test the private Claude ZIP.
 - [Submission packet](docs/api/mcp_submission_packet.md) — prepare reviewer access, prompts, and evidence.
 
 ## Pull requests

@@ -23,3 +23,5 @@ jobs:
         run: python3 -m unittest discover -s test/ci -p 'test_*.py'
       - name: Build publisher archive
         run: bin/package-grantgpt
+      - name: Build Claude staging archive
+        run: bin/package-grantgpt --claude-staging

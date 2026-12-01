@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GrantGPT publisher archive or a private ChatGPT browser QA archive."""
+"""Build the GrantGPT ChatGPT publisher archive or a private QA archive."""
 
 import argparse
 import json
@@ -62,7 +62,19 @@ def build(browser_qa_app=None, guest=False):
     if browser_qa_app is not None:
         configure_browser_qa(files, manifest, browser_qa_app, guest)
         suffix = "-guest-qa" if guest else "-browser-qa"
-    output = ROOT / "tmp" / f"grantgpt-{version}{suffix}.zip"
+    write_archive(files, f"grantgpt-{version}{suffix}.zip")
+
+
+def build_claude_staging():
+    config = SOURCE / "claude-staging"
+    files = {name: (config / name).read_bytes() for name in (".claude-plugin/plugin.json", ".mcp.json")}
+    skill = "skills/grantgpt-writing/SKILL.md"
+    files[skill] = (SOURCE / skill).read_bytes()
+    write_archive(files, "grantgpt-claude-staging.zip")
+
+
+def write_archive(files, filename):
+    output = ROOT / "tmp" / filename
     output.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as directory:
         pending = Path(directory) / output.name
@@ -80,7 +92,11 @@ def build(browser_qa_app=None, guest=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--claude-staging", action="store_true", help="Build the private Claude plugin for GrantExec staging")
     group.add_argument("--browser-qa-app", metavar="asdk_app_ID", help="Build a private ChatGPT web QA ZIP using this hosted app")
     group.add_argument("--guest-qa-app", metavar="asdk_app_ID", help="Build a separate QA listing for an unconnected staging session")
     args = parser.parse_args()
-    build(args.guest_qa_app if args.guest_qa_app is not None else args.browser_qa_app, guest=args.guest_qa_app is not None)
+    if args.claude_staging:
+        build_claude_staging()
+    else:
+        build(args.guest_qa_app if args.guest_qa_app is not None else args.browser_qa_app, guest=args.guest_qa_app is not None)
