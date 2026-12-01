@@ -20,11 +20,12 @@ class GrantGPTPackageTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.source = self.root / "plugins/grantgpt"
-        shutil.copytree(ROOT / "plugins/grantgpt", self.source)
+        self.chatgpt = self.root / "plugins/chatgpt"
+        shutil.copytree(ROOT / "plugins", self.root / "plugins")
         self.builder = self.root / "bin/package-grantgpt"
         self.builder.parent.mkdir()
         shutil.copy2(ROOT / "bin/package-grantgpt", self.builder)
-        version = json.loads((self.source / "plugin.json").read_bytes())["version"]
+        version = json.loads((self.chatgpt / "plugin.json").read_bytes())["version"]
         self.archive = self.root / "tmp" / f"grantgpt-{version}.zip"
 
     def build(self, *args):
@@ -42,7 +43,8 @@ class GrantGPTPackageTest(unittest.TestCase):
             self.assertCountEqual(archive.namelist(), MEMBERS)
             for name in MEMBERS:
                 with self.subTest(member=name):
-                    source = (self.source / name).read_bytes()
+                    source_dir = self.chatgpt if name.endswith(".json") else self.source
+                    source = (source_dir / name).read_bytes()
                     packaged = archive.read(name)
                     if name.endswith(".json"):
                         self.assertEqual(json.loads(packaged), json.loads(source))
@@ -50,7 +52,8 @@ class GrantGPTPackageTest(unittest.TestCase):
                         self.assertEqual(packaged, source)
 
         for name in MEMBERS:
-            os.utime(self.source / name, (1_000_000_000, 1_000_000_000))
+            source_dir = self.chatgpt if name.endswith(".json") else self.source
+            os.utime(source_dir / name, (1_000_000_000, 1_000_000_000))
         self.assertEqual(self.successful_build(), original)
 
     def test_browser_qa_binds_the_registered_app_and_preserves_release_content(self):
@@ -102,9 +105,26 @@ class GrantGPTPackageTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse((self.root / "tmp").exists())
 
+    def test_claude_archive_matches_the_directory_submission(self):
+        result = self.build("--claude")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        members = {".claude-plugin/plugin.json", ".mcp.json", "README.md",
+                   "assets/grantexec-icon.png", "skills/grantgpt-writing/SKILL.md"}
+        self.assertEqual({p.relative_to(self.source).as_posix() for p in self.source.rglob("*") if p.is_file()}, members)
+        with ZipFile(Path(result.stdout.strip())) as archive:
+            self.assertCountEqual(archive.namelist(), members)
+            for name in members:
+                self.assertEqual(archive.read(name), (self.source / name).read_bytes())
+            manifest = json.loads(archive.read(".claude-plugin/plugin.json"))
+            self.assertEqual(manifest["name"], "grantgpt")
+            self.assertEqual(manifest["author"]["name"], "GrantExec")
+            self.assertEqual(json.loads(archive.read(".mcp.json")), {
+                "mcpServers": {"grantexec": {"type": "http", "url": "https://platform.grantexec.com/grantgpt"}}
+            })
+
     def test_invalid_endpoint_preserves_the_last_good_archive(self):
         original = self.successful_build()
-        path = self.source / "mcp.json"
+        path = self.chatgpt / "mcp.json"
         config = json.loads(path.read_bytes())
         config["mcpServers"]["grantexec"]["url"] = "https://example.invalid/grantgpt"
         path.write_text(json.dumps(config))

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "grantexec": {
+      "type": "http",
+      "url": "https://platform.grantexec.com/grantgpt"
+    }
+  }
+}

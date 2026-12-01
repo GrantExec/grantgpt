@@ -4,7 +4,7 @@
 
 ## Start in the assistant
 
-The [plugin listing](../../plugins/grantgpt/plugin.json) introduces grant discovery first. The conversation starters cover finding funding, starting a profile and exploring an existing match. A guest can preview opportunities with their interests and location. When they ask to save their details, the plugin requests permission for a temporary handoff. The customer creates an account and confirms the prefilled profile in GrantExec. After connecting their account they can return to the assistant and ask about available matches. Matching can be pending, empty or limited by the plan. Preserve that distinction in answers and copy.
+The [ChatGPT listing](../../plugins/chatgpt/plugin.json) introduces grant discovery first. The conversation starters cover finding funding, starting a profile and exploring an existing match. A guest can preview opportunities with their interests and location. When they ask to save their details, the plugin requests permission for a temporary handoff. The customer creates an account and confirms the prefilled profile in GrantExec. After connecting their account they can return to the assistant and ask about available matches. Matching can be pending, empty or limited by the plan. Preserve that distinction in answers and copy.
 
 A saved profile is the acquisition milestone. A first personalized match viewed is the activation milestone. Product can record each separately in acceptance testing. Installation alone establishes neither.
 

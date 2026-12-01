@@ -1,0 +1,9 @@
+{
+  "name": "grantgpt",
+  "displayName": "GrantGPT",
+  "version": "1.0.0",
+  "description": "Preview grants for your organization, explore your GrantExec matches, and prepare an application using the funder’s notice and your own materials.",
+  "author": { "name": "GrantExec", "url": "https://grantexec.com" },
+  "homepage": "https://grantexec.com/grant-writing",
+  "license": "Proprietary"
+}

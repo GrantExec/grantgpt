@@ -12,7 +12,7 @@ Both paths route through the same role-aware MCP facade. Unauthenticated request
 
 ## GrantGPT plugin releases
 
-The [GrantGPT source directory](../../plugins/grantgpt/) contains the files uploaded to the [GrantExec publisher dashboard](https://platform.openai.com/plugins/manage/plugin_asdk_app_6b0757d74b588191ad2b3ea7ce2fa414).
+The ChatGPT package combines the [ChatGPT manifests](../../plugins/chatgpt/) with the [shared skill and icon](../../plugins/grantgpt/). Upload the resulting archive to the [GrantExec publisher dashboard](https://platform.openai.com/plugins/manage/plugin_asdk_app_6b0757d74b588191ad2b3ea7ce2fa414). For Claude, follow the [directory submission runbook](claude_submission.md).
 
 | File                               | What it controls                                                                                                     |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -34,7 +34,7 @@ The 1.3.2 candidate updates the listing copy and task routing. A platform deploy
 
 Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the existing publisher version and older QA installations available while reviewing the candidate.
 
-1. Edit the listing and reviewer scenarios in `plugins/grantgpt/plugin.json`, bump its version, and edit the writing skill if the behavior changes. Build the publisher archive and run the package tests:
+1. Edit the listing and reviewer scenarios in `plugins/chatgpt/plugin.json`, bump its version, and edit the writing skill if the behavior changes. Build the publisher archive and run the package tests:
 
    ```sh
    bin/package-grantgpt
