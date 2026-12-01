@@ -108,7 +108,7 @@ class GrantGPTPackageTest(unittest.TestCase):
     def test_claude_archive_matches_the_directory_submission(self):
         result = self.build("--claude")
         self.assertEqual(result.returncode, 0, result.stderr)
-        members = {".claude-plugin/plugin.json", ".mcp.json", "README.md",
+        members = {".claude-plugin/plugin.json", ".mcp.json", "README.md", "LICENSE",
                    "assets/grantexec-icon.png", "skills/grantgpt-writing/SKILL.md"}
         self.assertEqual({p.relative_to(self.source).as_posix() for p in self.source.rglob("*") if p.is_file()}, members)
         with ZipFile(Path(result.stdout.strip())) as archive:

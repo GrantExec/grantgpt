@@ -72,7 +72,7 @@ def build_claude_staging():
 
 
 def build_claude():
-    files = {name: (SOURCE / name).read_bytes() for name in (*CLAUDE_CONFIG, "README.md", ICON, SKILL)}
+    files = {name: (SOURCE / name).read_bytes() for name in (*CLAUDE_CONFIG, "README.md", "LICENSE", ICON, SKILL)}
     write_archive(files, "grantgpt-claude.zip")
 
 

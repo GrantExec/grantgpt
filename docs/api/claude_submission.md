@@ -8,7 +8,7 @@ At package preparation, this account could open both submission forms, had zero 
 
 ## Candidate and source
 
-The installable folder is [plugins/grantgpt](../../plugins/grantgpt/). It holds the Claude manifest, fixed remote connector, customer README, shared skill, and icon. From the repository root run:
+The installable folder is [plugins/grantgpt](../../plugins/grantgpt/). It holds the Claude manifest, fixed remote connector, customer README, shared skill, icon, and bundle license. From the repository root run:
 
 ```sh
 python3 test/ci/test_grantgpt_package.py -v
@@ -16,9 +16,9 @@ claude plugin validate --strict plugins/grantgpt
 bin/package-grantgpt --claude
 ```
 
-The ZIP is for installation testing. Anthropic reads the plugin from a GitHub folder. Use a reviewed release commit or tag. Keep the imported platform history and internal reviewer notes private. The proposed public source is a clean release repository owned by GrantExec with the contents of the installable folder at its root. Confirm the final repository and path before filing, since the portal binds the submission to them.
+The ZIP is for installation testing. Edit the plugin in this private repository and export the reviewed installable folder into the root of [GrantExec/grantgpt-claude](https://github.com/GrantExec/grantgpt-claude). For the 1.0.0 directory submission, use that public repository, leave the plugin path empty, and enter `v1.0.0` as the tracked tag.
 
-The manifest identifies the bundle as proprietary. Obtain GrantExec approval for public distribution and customer use of these five files. The private repository's root license grants internal use only. If approved terms add a bundle license file, include it in the source, ZIP, and package test.
+The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits customers to install and use the Claude bundle for their own or an authorized organization's grant work. The private repository's root license applies separately.
 
 ## Directory entries
 
@@ -28,7 +28,7 @@ The manifest identifies the bundle as proprietary. Obtain GrantExec approval for
 | Connector server | `https://platform.grantexec.com/grantgpt` (one fixed URL) |
 | Sign-in | OAuth when the server asks. Guests can preview grants. Account-scoped tools require user consent. |
 | Product and support | [Grant writing](https://grantexec.com/grant-writing) · [GrantExec support](https://grantexec.com/contact) |
-| Documentation | Use the public URL for the [customer README](../../plugins/grantgpt/README.md) once the release source is public. |
+| Documentation | [GrantGPT customer README](https://github.com/GrantExec/grantgpt-claude/blob/v1.0.0/README.md) |
 | Privacy and terms | [Euna privacy policy](https://eunasolutions.com/privacy-policy/) · [GrantExec terms](https://grantexec.com/terms-and-conditions) |
 | Connector icon | [GrantExec icon](../../plugins/grantgpt/assets/grantexec-icon.png) |
 
