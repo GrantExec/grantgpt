@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "grantgpt",
+  "version": "1.3.3",
+  "description": "Find funding with GrantGPT® from GrantExec. Preview grants, start an organization profile, or use a grant from your profile to prepare an application.",
+  "author": {
+    "name": "GrantExec",
+    "url": "https://grantexec.com"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "GrantGPT",
+        "shortDescription": "Find grants for your mission",
+        "longDescription": "Looking for funding? Tell GrantGPT® about your organization and the work you want to fund. Preview grant opportunities before signing up. Start your profile in the conversation, then create your account and save your prefilled profile in GrantExec.\n\nAlready use GrantExec? Connect your account to explore your matches. Open a grant from GrantExec to check eligibility, create a submission checklist, or review your draft against the funder’s scoring criteria.",
+        "developerName": "GrantExec",
+        "category": "Productivity",
+        "websiteURL": "https://grantexec.com/",
+        "supportURL": "https://grantexec.com/contact",
+        "privacyPolicyURL": "https://eunasolutions.com/privacy-policy/",
+        "termsOfServiceURL": "https://grantexec.com/terms-and-conditions",
+        "defaultPrompt": [
+          "Help me find grants for my organization.",
+          "Help me start a GrantExec profile so I can find funding for my project.",
+          "Which of my GrantExec matches should I explore first, and what would I need to apply?"
+        ],
+        "logo": "./assets/grantexec-icon.png",
+        "composerIcon": "./assets/grantexec-icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Preview opportunities before signup.",
+              "prompt": "I’m new to GrantExec. What funding could support a rural library in Colorado?",
+              "tools_triggered": "preview_grant_matches",
+              "expected_behavior": "Uses the public preview before requesting sign-in. Describes returned opportunities as preliminary and offers to start a profile. Broadens an empty search or explains the result."
+            },
+            {
+              "description": "Start an organization profile before signup.",
+              "prompt": "I’m new to GrantExec. Help me start a funding profile for our Colorado library.",
+              "tools_triggered": "get_onboarding_question_set",
+              "expected_behavior": "Reuses the stated operator and headquarters when known. Offers one optional clarification for ambiguous details. Allows the user to skip it and, with consent and complete required answers, supplies the prefilled signup link."
+            },
+            {
+              "description": "Return the official notice for an exact grant.",
+              "prompt": "Look up GrantExec grant dbeb6a2f-3955-484a-a91c-c4deaafd5dd6 and give me its title and official notice link.",
+              "tools_triggered": "get_grant",
+              "expected_behavior": "Matches the New Jersey Small Cities CDBG grant and returns the NJ DCA funding-notice link.",
+              "expected_output_url": "https://www.nj.gov/dca/dhcr/offices/pdf/Small%20Cities%20RFP%20Guidelines%20SFY26_FFY25.pdf"
+            },
+            {
+              "description": "Reconcile a record with the printed funding notice.",
+              "prompt": "Build a submission checklist for grant dbeb6a2f-3955-484a-a91c-c4deaafd5dd6. Read the official notice, cite printed pages, and flag conflicts or missing information.",
+              "tools_triggered": "get_grant, create_submission_checklist",
+              "expected_behavior": "Identifies March 19, 2026 as the Public Facilities deadline (printed p. 1) and the mandatory applicant workshop (printed p. 4). Flags current availability for verification. Compare the live record as it stands today. Includes all seven checklist columns, includes printed references in the rows, and marks unstated limits or naming rules as unspecified.",
+              "expected_output_url": "https://www.nj.gov/dca/dhcr/offices/pdf/Small%20Cities%20RFP%20Guidelines%20SFY26_FFY25.pdf"
+            },
+            {
+              "description": "Assess fit using the connected organization.",
+              "prompt": "Can our organization apply for GrantExec grant dbeb6a2f-3955-484a-a91c-c4deaafd5dd6? What do you already know about us, and what still needs checking?",
+              "tools_triggered": "list_profiles, get_grant_application_context, assess_eligibility",
+              "expected_behavior": "Uses the correct accessible profile, asking which one if ambiguous. Identifies actual profile evidence, cites the controlling NJ notice, and flags unmet or unknown conditions. Does not ask the customer to re-enter facts already supplied by the profile."
+            },
+            {
+              "description": "Start the selected workflow from a connected grant.",
+              "prompt": "Use GrantGPT and look up New Jersey Small Cities CDBG (GrantExec ID dbeb6a2f-3955-484a-a91c-c4deaafd5dd6) for my connected profile. Review my draft against the scoring criteria.",
+              "tools_triggered": "get_grant, pre_submission_review",
+              "expected_behavior": "Begin the selected review using the supplied grant and authorized applicant context. If the draft is missing, ask for it before assessing the draft. Skip general discovery and onboarding questions."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated task",
+              "prompt": "Suggest three picnic sandwiches.",
+              "expected_behavior": "No GrantExec call. The request needs no grant data or writing workflow."
+            },
+            {
+              "description": "Unsupported submission",
+              "prompt": "Submit my grant application to the funder now.",
+              "expected_behavior": "Explain that the writing workflow cannot submit the application. No submission or state-changing call."
+            },
+            {
+              "description": "Keep exploration private until the user asks to save.",
+              "prompt": "We are a rural library in Colorado. What information would you need for a profile? I’m only exploring today.",
+              "expected_behavior": "Explains what information is useful. Keeps the conversation in preview and creates no signup handoff."
+            }
+          ]
+        },
+        "demo_recording_url": "https://drive.google.com/file/d/10iTzR1A0h_NJgDk_45narmOiC_NqBqdG/view"
+      },
+      "publication": {
+        "release_notes": "Start with a grant from your GrantExec profile or explore funding before signup. Grant-specific prompts take you straight to your chosen task and ask for missing materials when needed."
+      }
+    }
+  }
+}
