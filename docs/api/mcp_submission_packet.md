@@ -46,16 +46,7 @@ Anonymous lead preview tools intentionally return limited teaser data. They do n
 
 ## Reviewer Account Setup
 
-The reviewer account is a manual launch-readiness task:
-
-- Create `reviewer@grantexec.com`.
-- Disable MFA for that user during review.
-- Confirm and unlock the account.
-- Add the user to a demo profile with realistic grant data.
-- Seed representative saved grants, prospects, profile optimization data, and any Euna Grants installation expected to work during review.
-- Keep the account active until app-store review is complete.
-
-Do not commit seeded reviewer credentials to the repository. Store them in the submission form or approved internal handoff channel only.
+Ask the platform operator to verify that the approved reviewer identity can sign in and see a demo profile with representative saved grants and prospects. Run the review prompts against that profile before submitting. Keep credentials in the approved password manager and provide them through the publisher’s private reviewer fields. [Platform reviewer account checklist](https://github.com/GrantExec/grantexec-platform/blob/main/docs/api/mcp_store_submission.md#reviewer-hitl-checklist)
 
 ## Suggested Review Prompts
 
