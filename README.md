@@ -38,3 +38,5 @@ Use the platform title format, for example `fix(packaging): preserve the QA endp
 Codex reviews are managed in [shared repository settings](https://chatgpt.com/settings/code-review/repositories/github-1478799212). Use `@codex review` for another pass. Claude reviews PRs on open, updates and ready-for-review, and responds to `@claude` mentions once its workflow is on main. Both Claude workflows use the repository Actions secret `CLAUDE_CODE_OAUTH_TOKEN`. Reviewers use [AGENTS.md](AGENTS.md) for package-specific guidance.
 
 Dependabot checks GitHub Actions weekly. Patch updates may queue for squash merge once the usual approvals and checks pass.
+
+CodeQL scans Python and GitHub Actions on PRs, on main and weekly. Dependency Review checks new dependencies for high or critical vulnerabilities. GitHub also scans for provider secrets and protects pushes.
