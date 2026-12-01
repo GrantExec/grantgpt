@@ -8,7 +8,7 @@ At package preparation, this account could open both submission forms, had zero 
 
 ## Candidate and source
 
-The installable folder is [plugins/grantgpt](../../plugins/grantgpt/). It holds the Claude manifest, fixed remote connector, customer README, shared skill, icon, and bundle license. From the repository root run:
+The installable folder is [plugins/grantgpt](../../plugins/grantgpt/). It holds the Claude manifest, fixed remote connector, customer README, shared skill, icon, and bundle license. Run these checks from the repository root. Strict validation of directory listing fields requires Claude Code 2.1.281 or newer.
 
 ```sh
 python3 test/ci/test_grantgpt_package.py -v
@@ -16,7 +16,7 @@ claude plugin validate --strict plugins/grantgpt
 bin/package-grantgpt --claude
 ```
 
-The ZIP is for installation testing. For the directory submission use repository `GrantExec/grantgpt`, plugin path `plugins/grantgpt`, and tracked tag `v1.0.0`. ChatGPT and Claude share one source repository and release independently.
+The ZIP is for installation testing. For the directory submission use repository `GrantExec/grantgpt`, plugin path `plugins/grantgpt`, and tracked tag `v1.0.1`. ChatGPT and Claude share one source repository and release independently.
 
 The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits customers to install and use the Claude bundle for their own or an authorized organization's grant work. The repository's root license applies separately.
 
@@ -28,7 +28,7 @@ The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits custo
 | Connector server | `https://platform.grantexec.com/grantgpt` (one fixed URL) |
 | Sign-in | OAuth when the server asks. Guests can preview grants. Account-scoped tools require user consent. |
 | Product and support | [Grant writing](https://grantexec.com/grant-writing) · [GrantExec support](https://grantexec.com/contact) |
-| Documentation | [GrantGPT customer README](https://github.com/GrantExec/grantgpt/blob/v1.0.0/plugins/grantgpt/README.md) |
+| Documentation | [GrantGPT customer README](https://github.com/GrantExec/grantgpt/tree/main/plugins/grantgpt#readme) |
 | Privacy and terms | [Euna privacy policy](https://eunasolutions.com/privacy-policy/) · [GrantExec terms](https://grantexec.com/terms-and-conditions) |
 | Connector icon | [GrantExec icon](../../plugins/grantgpt/assets/grantexec-icon.png) |
 

@@ -118,6 +118,8 @@ class GrantGPTPackageTest(unittest.TestCase):
             manifest = json.loads(archive.read(".claude-plugin/plugin.json"))
             self.assertEqual(manifest["name"], "grantgpt")
             self.assertEqual(manifest["author"]["name"], "GrantExec")
+            icon = manifest["icon"].removeprefix("./")
+            self.assertEqual(archive.read(icon), (self.source / "assets/grantexec-icon.png").read_bytes())
             self.assertEqual(json.loads(archive.read(".mcp.json")), {
                 "mcpServers": {"grantexec": {"type": "http", "url": "https://platform.grantexec.com/grantgpt"}}
             })
