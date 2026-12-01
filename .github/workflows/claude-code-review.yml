@@ -1,0 +1,56 @@
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+jobs:
+  claude-review:
+    # Check the PR author so human reruns also skip Dependabot updates.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code Review
+        id: claude-review
+        uses: anthropics/claude-code-action@cc98b3ae241b0fcfb6a42a2690751afffecb4452 # v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # grantexec-factory-agent = Rivet; support both username forms.
+          allowed_bots: 'grantexec-factory-agent,grantexec-factory-agent[bot]'
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request for correctness, security, performance,
+            maintainability, and test coverage. Follow the repository's AGENTS.md.
+            Review only; do not edit files or push commits.
+
+            Use gh pr diff and gh pr view to inspect the change and its context.
+            Post your review using gh pr comment, including a brief summary even
+            when there are no findings. Identify concrete bugs with file/line
+            references and distinguish them from optional follow-up suggestions.
+          claude_args: |
+            --model claude-opus-4-8
+            --allowedTools "Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
+
+      - name: Verify Claude execution
+        env:
+          CLAUDE_CONCLUSION: ${{ steps.claude-review.outputs.conclusion }}
+        run: |
+          if [[ "$CLAUDE_CONCLUSION" != "success" ]]; then
+            echo "::error::Claude did not complete successfully (conclusion: ${CLAUDE_CONCLUSION:-missing})."
+            exit 1
+          fi
