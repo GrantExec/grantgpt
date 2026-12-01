@@ -16,7 +16,7 @@ claude plugin validate --strict plugins/grantgpt
 bin/package-grantgpt --claude
 ```
 
-The ZIP is for installation testing. For the directory submission use repository `GrantExec/grantgpt`, plugin path `plugins/grantgpt`, and tracked tag `v1.0.0`. ChatGPT and Claude share one source repository and release independently.
+The ZIP is for installation testing. For the directory submission use repository `GrantExec/grantgpt`, plugin path `plugins/grantgpt`, and tracked tag `v1.0.1`. ChatGPT and Claude share one source repository and release independently.
 
 The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits customers to install and use the Claude bundle for their own or an authorized organization's grant work. The repository's root license applies separately.
 
@@ -28,9 +28,9 @@ The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits custo
 | Connector server | `https://platform.grantexec.com/grantgpt` (one fixed URL) |
 | Sign-in | OAuth when the server asks. Guests can preview grants. Account-scoped tools require user consent. |
 | Product and support | [Grant writing](https://grantexec.com/grant-writing) · [GrantExec support](https://grantexec.com/contact) |
-| Documentation | [GrantGPT customer README](https://github.com/GrantExec/grantgpt/blob/v1.0.0/plugins/grantgpt/README.md) |
+| Documentation | [GrantGPT customer README](https://github.com/GrantExec/grantgpt/tree/main/plugins/grantgpt#readme) |
 | Privacy and terms | [Euna privacy policy](https://eunasolutions.com/privacy-policy/) · [GrantExec terms](https://grantexec.com/terms-and-conditions) |
-| Connector icon | [GrantExec icon](../../plugins/grantgpt/assets/grantexec-icon.png) |
+| Connector icon | [GrantExec icon](../../plugins/grantgpt/.claude-plugin/icon.png) |
 
 1. Confirm that the GitHub identity linked to this Claude account can push to the chosen release repository. For a private submission source, check the Claude GitHub App's repository access and review the portal's source-upload terms.
 2. Test the customer journey in Claude using the exact production connector and a designated QA account. Confirm a guest preview, the scopes shown at sign-in, and the first saved match against the same profile in GrantExec. An existing connection to the legacy customer endpoint cannot establish this. Run the connector's remaining tool checks under the appropriate authorized identities.
