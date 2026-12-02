@@ -64,10 +64,22 @@ def build(browser_qa_app=None, guest=False):
     write_archive(files, f"grantgpt-{version}{suffix}.zip")
 
 
-def build_skill_bundle(config, members, filename):
+def skill_bundle_files(config, members):
     files = {name: (config / name).read_bytes() for name in members}
     files[SKILL] = (SOURCE / SKILL).read_bytes()
-    write_archive(files, filename)
+    return files
+
+
+def build_copilot_staging():
+    files = skill_bundle_files(
+        ROOT / "plugins/copilot-staging",
+        ("manifest.json", "color.png", "outline.png", "tools/grantexec.json"),
+    )
+    connectors = json.loads(files["manifest.json"])["agentConnectors"]
+    urls = [item["toolSource"]["remoteMcpServer"]["mcpServerUrl"] for item in connectors]
+    if urls != ["https://staging.grantexec.com/grantgpt"]:
+        raise ValueError("Expected a single GrantExec staging connector")
+    write_archive(files, "grantgpt-copilot-staging.zip")
 
 
 def write_archive(files, filename):
@@ -96,14 +108,12 @@ if __name__ == "__main__":
     group.add_argument("--guest-qa-app", metavar="asdk_app_ID", help="Build a separate QA listing for an unconnected staging session")
     args = parser.parse_args()
     if args.claude:
-        build_skill_bundle(SOURCE, (*CLAUDE_CONFIG, "README.md", "LICENSE", ICON), "grantgpt-claude.zip")
+        files = skill_bundle_files(SOURCE, (*CLAUDE_CONFIG, "README.md", "LICENSE", ICON))
+        write_archive(files, "grantgpt-claude.zip")
     elif args.claude_staging:
-        build_skill_bundle(ROOT / "plugins/claude-staging", CLAUDE_CONFIG, "grantgpt-claude-staging.zip")
+        files = skill_bundle_files(ROOT / "plugins/claude-staging", CLAUDE_CONFIG)
+        write_archive(files, "grantgpt-claude-staging.zip")
     elif args.copilot_staging:
-        build_skill_bundle(
-            ROOT / "plugins/copilot-staging",
-            ("manifest.json", "color.png", "outline.png", "tools/grantexec.json"),
-            "grantgpt-copilot-staging.zip",
-        )
+        build_copilot_staging()
     else:
         build(args.guest_qa_app if args.guest_qa_app is not None else args.browser_qa_app, guest=args.guest_qa_app is not None)

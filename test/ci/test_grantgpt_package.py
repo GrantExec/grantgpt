@@ -139,6 +139,22 @@ class GrantGPTPackageTest(unittest.TestCase):
         self.assertEqual(self.build("--copilot-staging").returncode, 0)
         self.assertEqual(path.read_bytes(), original)
 
+    def test_cowork_staging_rejects_a_production_connector_before_replacing_archive(self):
+        result = self.build("--copilot-staging")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        archive = Path(result.stdout.strip())
+        original = archive.read_bytes()
+        path = self.root / "plugins/copilot-staging/manifest.json"
+        manifest = json.loads(path.read_bytes())
+        remote = manifest["agentConnectors"][0]["toolSource"]["remoteMcpServer"]
+        remote["mcpServerUrl"] = "https://platform.grantexec.com/grantgpt"
+        path.write_text(json.dumps(manifest))
+
+        result = self.build("--copilot-staging")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("staging connector", result.stderr)
+        self.assertEqual(archive.read_bytes(), original)
+
     def test_browser_qa_rejects_a_listing_id_in_place_of_a_hosted_app(self):
         result = self.build("--browser-qa-app", "Plugin_abc123")
         self.assertNotEqual(result.returncode, 0)
