@@ -1,6 +1,6 @@
 # GrantGPT®
 
-GrantGPT brings GrantExec grant data and applicant profiles into a customer's AI assistant. This repository owns the assistant instructions, provider manifests, listing copy, reviewer scenarios, and release packages. The packager builds ChatGPT and Claude release packages and their private QA variants.
+GrantGPT brings GrantExec grant data and applicant profiles into a customer's AI assistant. This repository owns the assistant instructions, provider manifests, listing copy, reviewer scenarios, and release packages. The packager builds ChatGPT and Claude release packages and private QA variants, including a Microsoft 365 Copilot Cowork staging pilot.
 
 ## Build and test
 
@@ -11,6 +11,7 @@ python3 -m unittest discover -s test/ci -p 'test_*.py'
 bin/package-grantgpt
 bin/package-grantgpt --claude
 bin/package-grantgpt --claude-staging
+bin/package-grantgpt --copilot-staging
 ```
 
 The builder prints each ZIP path under `tmp/`. CI runs these commands on pull requests and pushes to main. To test against staging, build the connected or guest QA archive with its registered hosted app ID and install it in the private QA listing. [Build options and private installation](docs/api/mcp_store_submission.md#install-and-test-an-iteration-privately-in-chatgpt)
@@ -21,6 +22,7 @@ The builder prints each ZIP path under `tmp/`. CI runs these commands on pull re
 | --- | --- |
 | ChatGPT listing, starters, version, reviewer cases | [Plugin manifest](plugins/chatgpt/plugin.json) |
 | Claude listing, connector, and license | [Installable plugin](plugins/grantgpt/) |
+| Copilot Cowork staging manifest, icons, and tool descriptions | [Copilot staging sources](plugins/copilot-staging/) |
 | Assistant behavior and grant-writing instructions | [GrantGPT writing skill](plugins/grantgpt/skills/grantgpt-writing/SKILL.md) |
 | Production MCP connection bundled with ChatGPT | [MCP manifest](plugins/chatgpt/mcp.json) |
 | Archive contents and QA variants | [Packager](bin/package-grantgpt) and [package tests](test/ci/test_grantgpt_package.py) |
@@ -34,6 +36,7 @@ For an update that spans both repositories, link the two PRs and check the insta
 - [Customer journeys](docs/api/grantgpt_customer_journeys.md) — verify guest discovery, signup, and connected writing.
 - [Claude directory submission](docs/api/claude_submission.md) — prepare the production plugin and connector listings.
 - [Claude staging rehearsal](docs/api/claude_staging.md) — build and test the private Claude ZIP.
+- [Copilot Cowork staging pilot](docs/api/copilot_staging.md) — install the private package and verify guest preview, consent, matches and writing.
 - [Submission packet](docs/api/mcp_submission_packet.md) — prepare reviewer access, prompts, and evidence.
 
 ## Pull requests

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.28",
+  "version": "0.1.0",
+  "id": "e2e6e50f-717b-4ed4-b860-3ef62db2efbf",
+  "developer": {
+    "name": "GrantExec",
+    "websiteUrl": "https://grantexec.com/grant-writing",
+    "privacyUrl": "https://eunasolutions.com/privacy-policy/",
+    "termsOfUseUrl": "https://grantexec.com/terms-and-conditions"
+  },
+  "name": {
+    "short": "GrantGPT Staging",
+    "full": "GrantGPT for Copilot Cowork — Staging"
+  },
+  "description": {
+    "short": "Pilot grant previews and application checklists in GrantExec staging.",
+    "full": "Explore funding for your organization in GrantExec staging. Connect your staging account to review your profile’s grant matches and prepare a submission checklist using the funder’s notice. For internal pilot testing with synthetic applicant data."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#C9017B",
+  "agentSkills": [
+    {
+      "folder": "./skills/grantgpt-writing"
+    }
+  ],
+  "agentConnectors": [
+    {
+      "id": "grantexec-staging",
+      "displayName": "GrantExec Staging",
+      "description": "Preview grants and use an authorized GrantExec staging profile to plan an application.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://staging.grantexec.com/grantgpt",
+          "mcpToolDescription": {
+            "file": "tools/grantexec.json"
+          }
+        }
+      }
+    }
+  ]
+}

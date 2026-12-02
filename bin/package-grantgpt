@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package GrantGPT for ChatGPT, Claude, or private QA."""
+"""Build provider release and private QA archives for GrantGPT."""
 
 import argparse
 import json
@@ -64,16 +64,10 @@ def build(browser_qa_app=None, guest=False):
     write_archive(files, f"grantgpt-{version}{suffix}.zip")
 
 
-def build_claude_staging():
-    config = ROOT / "plugins/claude-staging"
-    files = {name: (config / name).read_bytes() for name in CLAUDE_CONFIG}
+def build_skill_bundle(config, members, filename):
+    files = {name: (config / name).read_bytes() for name in members}
     files[SKILL] = (SOURCE / SKILL).read_bytes()
-    write_archive(files, "grantgpt-claude-staging.zip")
-
-
-def build_claude():
-    files = {name: (SOURCE / name).read_bytes() for name in (*CLAUDE_CONFIG, "README.md", "LICENSE", ICON, SKILL)}
-    write_archive(files, "grantgpt-claude.zip")
+    write_archive(files, filename)
 
 
 def write_archive(files, filename):
@@ -95,14 +89,21 @@ def write_archive(files, filename):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--copilot-staging", action="store_true", help="Build the private Copilot Cowork pilot for GrantExec staging")
     group.add_argument("--claude", action="store_true", help="Build the production Claude bundle for install testing")
     group.add_argument("--claude-staging", action="store_true", help="Build the private Claude plugin for GrantExec staging")
     group.add_argument("--browser-qa-app", metavar="asdk_app_ID", help="Build a private ChatGPT web QA ZIP using this hosted app")
     group.add_argument("--guest-qa-app", metavar="asdk_app_ID", help="Build a separate QA listing for an unconnected staging session")
     args = parser.parse_args()
     if args.claude:
-        build_claude()
+        build_skill_bundle(SOURCE, (*CLAUDE_CONFIG, "README.md", "LICENSE", ICON), "grantgpt-claude.zip")
     elif args.claude_staging:
-        build_claude_staging()
+        build_skill_bundle(ROOT / "plugins/claude-staging", CLAUDE_CONFIG, "grantgpt-claude-staging.zip")
+    elif args.copilot_staging:
+        build_skill_bundle(
+            ROOT / "plugins/copilot-staging",
+            ("manifest.json", "color.png", "outline.png", "tools/grantexec.json"),
+            "grantgpt-copilot-staging.zip",
+        )
     else:
         build(args.guest_qa_app if args.guest_qa_app is not None else args.browser_qa_app, guest=args.guest_qa_app is not None)
