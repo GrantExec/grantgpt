@@ -27,3 +27,5 @@ jobs:
         run: bin/package-grantgpt --claude-staging
       - name: Build Claude release archive
         run: bin/package-grantgpt --claude
+      - name: Build Copilot Cowork staging archive
+        run: bin/package-grantgpt --copilot-staging

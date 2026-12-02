@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import tempfile
 import unittest
@@ -102,6 +103,57 @@ class GrantGPTPackageTest(unittest.TestCase):
             self.assertEqual(json.loads(archive.read(".mcp.json")), {
                 "mcpServers": {"grantexec-staging": {"type": "http", "url": "https://staging.grantexec.com/grantgpt"}}
             })
+
+    def test_cowork_staging_archive_resolves_its_manifest_and_rebuilds_identically(self):
+        skill = "skills/grantgpt-writing/SKILL.md"
+        result = self.build("--copilot-staging")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        path = Path(result.stdout.strip())
+        self.assertEqual(path.name, "grantgpt-copilot-staging.zip")
+        original = path.read_bytes()
+        with ZipFile(path) as archive:
+            manifest = json.loads(archive.read("manifest.json"))
+            self.assertEqual(manifest["agentSkills"], [{"folder": "./skills/grantgpt-writing"}])
+            self.assertEqual(archive.read(skill), (self.source / skill).read_bytes())
+            connector, = manifest["agentConnectors"]
+            remote = connector["toolSource"]["remoteMcpServer"]
+            self.assertEqual(remote["mcpServerUrl"], "https://staging.grantexec.com/grantgpt")
+            self.assertNotIn("authorization", remote)  # Cowork negotiates DCR.
+            catalog_path = remote["mcpToolDescription"]["file"].removeprefix("./")
+            tools = json.loads(archive.read(catalog_path))["tools"]
+            self.assertCountEqual([tool["name"] for tool in tools], [
+                "preview_grant_matches", "connect_grantexec_account", "list_profiles",
+                "get_my_grant_prospects", "get_grantgpt_context", "get_grant",
+                "get_grant_application_context", "create_submission_checklist", "pre_submission_review",
+            ])
+            for tool in tools:
+                self.assertEqual(tool["inputSchema"]["type"], "object")
+                self.assertTrue(tool["description"])
+            self.assertCountEqual(archive.namelist(), [
+                "manifest.json", catalog_path, skill, *manifest["icons"].values(),
+            ])
+            for variant, size in (("color", 192), ("outline", 32)):
+                icon = archive.read(manifest["icons"][variant])
+                self.assertEqual(icon[:8], bytes.fromhex("89504e470d0a1a0a"))
+                self.assertEqual(struct.unpack(">II", icon[16:24]), (size, size))
+        self.assertEqual(self.build("--copilot-staging").returncode, 0)
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_cowork_staging_rejects_a_production_connector_before_replacing_archive(self):
+        result = self.build("--copilot-staging")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        archive = Path(result.stdout.strip())
+        original = archive.read_bytes()
+        path = self.root / "plugins/copilot-staging/manifest.json"
+        manifest = json.loads(path.read_bytes())
+        remote = manifest["agentConnectors"][0]["toolSource"]["remoteMcpServer"]
+        remote["mcpServerUrl"] = "https://platform.grantexec.com/grantgpt"
+        path.write_text(json.dumps(manifest))
+
+        result = self.build("--copilot-staging")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("staging connector", result.stderr)
+        self.assertEqual(archive.read_bytes(), original)
 
     def test_browser_qa_rejects_a_listing_id_in_place_of_a_hosted_app(self):
         result = self.build("--browser-qa-app", "Plugin_abc123")

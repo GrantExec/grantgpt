@@ -1,0 +1,350 @@
+{
+  "tools": [
+    {
+      "name": "preview_grant_matches",
+      "description": "Search open GrantExec grants for an anonymous lead and return limited preview rows with conversion links. Results are intentionally incomplete: they omit source URLs, external grant IDs, funder names, full descriptions, application requirements, eligibility analysis, saved-grant actions, and workflow guidance.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Search query describing the funding need."
+          },
+          "organization_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional onboarding context, such as nonprofit or local government. Used to shape the preview query when query is omitted."
+          },
+          "funding_area": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional onboarding context describing the funding area, such as Community / Social Services."
+          },
+          "location_focus": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional onboarding context describing the geographic focus, such as Nationwide or Ohio."
+          },
+          "filters": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Optional limited filters. Supported keys: states, include_nationwide, funding_source_type, aggregated_categories, aggregated_eligibilities, total_program_funding_min, total_program_funding_max, award_ceiling_min, award_ceiling_max, next_deadline_within_days."
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Maximum preview rows to return, capped at 5.",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "title": "Preview Grant Matches"
+    },
+    {
+      "name": "connect_grantexec_account",
+      "description": "Trigger GrantExec account authorization for anonymous MCP sessions that need authenticated GrantExec tools. On the unified /mcp endpoint, unauthenticated calls return an OAuth challenge instead of preview data.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      },
+      "title": "Connect GrantExec Account"
+    },
+    {
+      "name": "list_profiles",
+      "description": "Requires a GrantExec account and OAuth authorization. Unauthenticated calls on the canonical GrantExec MCP facade return an OAuth challenge for this tool. List GrantExec profiles accessible to the authenticated customer token.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "title": "List Profiles"
+    },
+    {
+      "name": "get_my_grant_prospects",
+      "description": "Requires a GrantExec account and OAuth authorization. Unauthenticated calls on the canonical GrantExec MCP facade return an OAuth challenge for this tool. Get my GrantExec grant prospects for prompts like 'get my grant prospects' or 'show my matches'. Returns qualified grant prospects for an accessible GrantExec profile. By default, GrantExec considers only prospects scored 7 or above, or the configured profile minimum if higher; the optional min_score can raise but not lower that floor. Grants GrantExec does not currently consider open are excluded unless include_closed is true.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "profile_id": {
+            "type": "integer",
+            "description": "Optional accessible profile/team ID."
+          },
+          "min_score": {
+            "type": "integer",
+            "description": "Optional minimum prospect score. This can raise, but not lower, the default qualified prospect floor of 7 or the configured profile minimum."
+          },
+          "include_closed": {
+            "type": "boolean",
+            "description": "When true, include grants that GrantExec does not currently consider open. Defaults to false."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page number, starting at 1.",
+            "minimum": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Rows per page, max 100.",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "title": "Get My Grant Prospects"
+    },
+    {
+      "name": "get_grantgpt_context",
+      "description": "Requires a GrantExec account and OAuth authorization. Unauthenticated calls on the canonical GrantExec MCP facade return an OAuth challenge for this tool. Return GrantGPT identity, setup guidance, source-grounding rules, missing-input guidance, and recommended GrantGPT workflow tools. Use this when starting a GrantGPT conversation. When grant.pdf_link is present, open and read it using your browsing or document-reading tools before analyzing or drafting; do not ask the user for a copy unless access fails.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "profile_id": {
+            "type": "integer",
+            "description": "Optional accessible GrantExec profile/team ID."
+          },
+          "external_id": {
+            "type": "string",
+            "description": "Optional canonical Grant.external_id / Algolia objectID."
+          },
+          "intent": {
+            "type": "string",
+            "description": "Optional context intent such as start, grant_writing, find_grants, missing_info, human_help, style_guide, or workflow_menu."
+          },
+          "available_materials": {
+            "type": "object",
+            "description": "Optional caller-provided summary of source materials already available to the MCP client or user."
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "title": "Get Grantgpt Context"
+    },
+    {
+      "name": "get_grant",
+      "description": "Requires a GrantExec account and OAuth authorization. Unauthenticated calls on the canonical GrantExec MCP facade return an OAuth challenge for this tool. Fetch a GrantExec grant by external_id. When pdf_link is present, open and read that PDF/NOFO using your browsing or document-reading tools before analyzing or drafting; this tool does not retrieve the PDF.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "external_id": {
+            "type": "string",
+            "description": "Canonical Grant.external_id."
+          }
+        },
+        "required": [
+          "external_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "title": "Get Grant"
+    },
+    {
+      "name": "get_grant_application_context",
+      "description": "Requires a GrantExec account and OAuth authorization. Unauthenticated calls on the canonical GrantExec MCP facade return an OAuth challenge for this tool. Return structured profile, grant, fit, and drafting-guidance context for an accessible GrantExec profile and grant. When grant.application.pdf_link is present, open and read that PDF/NOFO using your browsing or document-reading tools before analyzing or drafting; this tool does not retrieve the PDF.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "profile_id": {
+            "type": "integer",
+            "description": "Accessible GrantExec profile/team ID."
+          },
+          "external_id": {
+            "type": "string",
+            "description": "Canonical Grant.external_id / Algolia objectID."
+          },
+          "application_question": {
+            "type": "string",
+            "description": "Optional application prompt or question the user is drafting."
+          },
+          "response_type": {
+            "type": "string",
+            "description": "Optional response type, such as narrative, budget narrative, work plan, or evaluation plan."
+          },
+          "word_limit": {
+            "type": "integer",
+            "description": "Optional target word limit for the MCP consumer to follow.",
+            "minimum": 1
+          },
+          "additional_instructions": {
+            "type": "string",
+            "description": "Optional user instructions for the MCP consumer."
+          }
+        },
+        "required": [
+          "profile_id",
+          "external_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "title": "Get Grant Application Context"
+    },
+    {
+      "name": "create_submission_checklist",
+      "description": "Requires a GrantExec account and OAuth authorization. Unauthenticated calls on the canonical GrantExec MCP facade return an OAuth challenge for this tool. Create a checklist of required attachments, forms, certifications, deadlines, naming conventions, and submission status. Returns the checklist in the response. The generated checklist is not persisted to GrantExec.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "profile_id": {
+            "type": "integer",
+            "description": "Optional accessible GrantExec profile/team ID."
+          },
+          "external_id": {
+            "type": "string",
+            "description": "Optional canonical Grant.external_id / Algolia objectID for the grant opportunity."
+          },
+          "document_text": {
+            "type": "string",
+            "description": "Pasted NOFO, application instructions, draft, resume, reviewer feedback, or other source material."
+          },
+          "document_urls": {
+            "type": "array",
+            "description": "Source material URLs for the MCP consumer/user to reference.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "document_ids": {
+            "type": "array",
+            "description": "Future GrantExec document IDs when source material is stored in GrantExec.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "additional_instructions": {
+            "type": "string",
+            "description": "Optional user guidance for this workflow."
+          },
+          "person_name": {
+            "type": "string",
+            "description": "Optional person name for resume workflows."
+          },
+          "role": {
+            "type": "string",
+            "description": "Optional project role or key personnel role for resume workflows."
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "title": "Create Submission Checklist"
+    },
+    {
+      "name": "pre_submission_review",
+      "description": "Requires a GrantExec account and OAuth authorization. Unauthenticated calls on the canonical GrantExec MCP facade return an OAuth challenge for this tool. Review an application package before submission against source requirements and evaluation criteria.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "profile_id": {
+            "type": "integer",
+            "description": "Optional accessible GrantExec profile/team ID."
+          },
+          "external_id": {
+            "type": "string",
+            "description": "Optional canonical Grant.external_id / Algolia objectID for the grant opportunity."
+          },
+          "document_text": {
+            "type": "string",
+            "description": "Pasted NOFO, application instructions, draft, resume, reviewer feedback, or other source material."
+          },
+          "document_urls": {
+            "type": "array",
+            "description": "Source material URLs for the MCP consumer/user to reference.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "document_ids": {
+            "type": "array",
+            "description": "Future GrantExec document IDs when source material is stored in GrantExec.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "additional_instructions": {
+            "type": "string",
+            "description": "Optional user guidance for this workflow."
+          },
+          "person_name": {
+            "type": "string",
+            "description": "Optional person name for resume workflows."
+          },
+          "role": {
+            "type": "string",
+            "description": "Optional project role or key personnel role for resume workflows."
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "title": "Pre Submission Review"
+    }
+  ]
+}
