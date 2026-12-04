@@ -33,7 +33,7 @@ Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the 
    python3 -m unittest discover -s test/ci -p test_grantgpt_package.py
    ```
 
-2. In the company ChatGPT account, open the private **GrantGPT Mixed Onboarding QA** hosted server. Verify its server URL is `https://staging.grantexec.com/grantgpt`. Its connection uses **OAuth or no authentication**, dynamic client registration and `mcp:read` for base and default scopes. To create a replacement, use **Plugins → Add → Add custom MCP server**. Copy its technical ID from the hosted server listing. The QA builder accepts the `plugin_asdk_app_…` URL segment or its `asdk_app_…` value.
+2. In the company ChatGPT account, open the private **GrantGPT® Staging** hosted server. Verify its server URL is `https://staging.grantexec.com/grantgpt`. Its connection uses **OAuth or no authentication**, dynamic client registration and `mcp:read` for base and default scopes. To create a replacement, use **Plugins → Add → Add custom MCP server**. Copy its technical ID from the hosted server listing. The QA builder accepts the `plugin_asdk_app_…` URL segment or its `asdk_app_…` value.
 
 3. Build the browser rehearsal with the registered staging server ID. The existing staging QA server is used in this example:
 
@@ -41,15 +41,17 @@ Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the 
    bin/package-grantgpt --browser-qa-app plugin_asdk_app_6b078bafd0e881918fae7a17a0a7b37a
    ```
 
-   The command prints `tmp/grantgpt-<version>-browser-qa.zip`. It preserves the release skill, icon, starter prompts and customer copy, labels the private listing with the version, and replaces the publisher MCP declaration and review metadata with a hosted app reference. The private manifest explicitly points `extensions.com.openai.apps` at `./.app.json`. The publisher ZIP keeps its production endpoint and reviewer cases. Upload only the publisher ZIP to the submission dashboard.
+   The command prints `tmp/grantgpt-<version>-browser-qa.zip`. It preserves the release skill, icon, starter prompts and customer copy, names the private listing **GrantGPT® Staging**, and replaces the publisher MCP declaration and review metadata with a hosted app reference. The private manifest explicitly points `extensions.com.openai.apps` at `./.app.json`. The publisher ZIP keeps its production endpoint and reviewer cases. Upload only the publisher ZIP to the submission dashboard.
 
 4. In **Plugins**, choose **Add → Upload plugin archive**, select the browser QA ZIP and click **Add plugin**. Check the version and starter prompts, click **Install plugin**, and confirm the listing offers **Try in chat**. Save this private package's listing URL. For subsequent releases, use **More actions → Upload new version** on the existing private listing and supply the ZIP with an incremented manifest version. ChatGPT rejects a duplicate package name on first import and a same-version replacement on update. The guest and connected QA listings can coexist. Each has its own `Plugin_…` ID. Use that exact ID for test deep links. For the platform side of a launch rehearsal, see [Grant-specific launches](#grant-specific-launches-gep-2326).
 
-   For a genuine guest test in a workspace that already has GrantExec consent, use a separate private hosted staging connection. Choose **Use without an account** on that connection. The guest build has a distinct name and output path so it can be installed alongside the connected build:
+   For a genuine guest test in a workspace that already has GrantExec consent, use the separate **GrantGPT® Staging (Guest)** hosted connection and plugin. Choose **Use without an account** on that connection. The guest build has a distinct name and output path so it can be installed alongside the connected build:
 
    ```sh
    bin/package-grantgpt --guest-qa-app plugin_asdk_app_6b0c7268ad2c8191af419420f65a0d86
    ```
+
+   The staging toolbar uses the connected plugin listing ID and the staging setting `GRANTGPT_CHATGPT_CONNECTION_NAME` for the connection name in its open-ended prompt. Keep that setting aligned with the **GrantGPT® Staging** connector.
 
    On each private listing, check **Apps 1** shows the intended hosted server and **Skills 1** shows `grantgpt`. The product labels and archive version alone cannot verify this binding.
 

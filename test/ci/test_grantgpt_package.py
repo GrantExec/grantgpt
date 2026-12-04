@@ -95,6 +95,8 @@ class GrantGPTPackageTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             with ZipFile(result.stdout.strip()) as archive:
                 manifests.append(json.loads(archive.read("plugin.json")))
+        names = [manifest["extensions"]["com.openai"]["interface"]["displayName"] for manifest in manifests]
+        self.assertEqual(names, ["GrantGPT® Staging", "GrantGPT® Staging (Guest)"])
         self.assertNotEqual(manifests[0]["name"], manifests[1]["name"])
         self.assertEqual(manifests[0]["version"], manifests[1]["version"])
 
