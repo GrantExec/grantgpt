@@ -21,7 +21,7 @@
         "termsOfServiceURL": "https://grantexec.com/terms-and-conditions",
         "defaultPrompt": [
           "Evaluate the best grant opportunities for my organization.",
-          "Evaluate this opportunity against my organization’s capacity and goals.",
+          "Help me evaluate a grant I’m considering against my organization’s capacity and goals.",
           "Conduct a mock review of the application draft, simulating the perspective of a funder’s reviewer."
         ],
         "logo": "./assets/grantexec-icon.png",
