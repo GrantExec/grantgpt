@@ -26,7 +26,7 @@ Use the version in the [publisher manifest](../../plugins/chatgpt/plugin.json) w
 
 Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the existing publisher version and older QA installations available while reviewing the candidate.
 
-1. Edit the listing and reviewer scenarios in `plugins/chatgpt/plugin.json`, bump its version, and edit the writing skill if the behavior changes. Build the publisher archive and run the package tests:
+1. Update the listing, reviewer scenarios, or shared skill as needed. Bump the [shared candidate version](../../README.md#build-and-test) in all three manifests. Build the publisher archive and run the package tests:
 
    ```sh
    bin/package-grantgpt

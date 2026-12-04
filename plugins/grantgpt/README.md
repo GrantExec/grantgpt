@@ -1,6 +1,6 @@
 # GrantGPT by GrantExec
 
-GrantGPT helps you find funding and decide whether an opportunity fits your organization. Start with your location and the work you want to fund. For help with a specific application, share the funding notice and ask for an eligibility assessment, a submission checklist, or a review of your draft.
+GrantGPT helps you find funding and decide whether an opportunity fits your organization. Start with your location and the work you want to fund. From a grant in GrantExec, choose **Write with GrantGPT®** and a task such as **Check eligibility**. GrantGPT uses the grant and profile you selected. It can use the funder's published application guidelines for an eligibility table. For a review, attach your draft, paste the relevant sections, or name the file you want to use in this conversation. If GrantGPT asks for the draft, you can reply with the file alone.
 
 ## Get started in Claude
 

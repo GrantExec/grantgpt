@@ -41,6 +41,13 @@ class GrantGPTPackageTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return self.archive.read_bytes()
 
+    def test_claude_manifests_share_the_chatgpt_release_version(self):
+        expected = json.loads((self.chatgpt / "plugin.json").read_bytes())["version"]
+        for plugin in ("grantgpt", "claude-staging"):
+            with self.subTest(plugin=plugin):
+                manifest = self.root / "plugins" / plugin / ".claude-plugin/plugin.json"
+                self.assertEqual(json.loads(manifest.read_bytes())["version"], expected)
+
     def test_packages_only_release_files_and_rebuilds_identically(self):
         (self.source / "review-notes.txt").write_text("Internal review notes")
         original = self.successful_build()

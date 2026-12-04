@@ -2,6 +2,8 @@
 
 Use these checks with an installed candidate and synthetic QA data. Inspect the actual tool activity to confirm which hosted connection and profile supplied the response. [Private installation guide](mcp_store_submission.md#install-and-test-an-iteration-privately-in-chatgpt)
 
+For named launches, use the [workflow acceptance cases and host checks](../../README.md#workflow-acceptance-cases).
+
 | Journey | What to verify in the assistant |
 | --- | --- |
 | Discover funding as a guest | Ask for opportunities for a rural library. Confirm the guest connector returns a limited grant preview. |

@@ -16,7 +16,7 @@ claude plugin validate --strict plugins/grantgpt
 bin/package-grantgpt --claude
 ```
 
-The ZIP is for installation testing. For the directory submission use repository `GrantExec/grantgpt`, plugin path `plugins/grantgpt`, and tracked tag `v1.0.1`. ChatGPT and Claude share one source repository and release independently.
+The ZIP is for installation testing. For the directory submission use repository `GrantExec/grantgpt`, plugin path `plugins/grantgpt`, and the published tag for the candidate revision (`v<version>`). Confirm that the tag points to the tested commit. The earlier Claude submission guide specified `v1.0.1`. Current ChatGPT and Claude candidates share a version, and each host has its own publication step.
 
 The [GrantExec LLC plugin license](../../plugins/grantgpt/LICENSE) permits customers to install and use the Claude bundle for their own or an authorized organization's grant work. The repository's root license applies separately.
 
