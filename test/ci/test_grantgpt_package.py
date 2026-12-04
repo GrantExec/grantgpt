@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MEMBERS = ("plugin.json", "mcp.json", "skills/grantgpt-writing/SKILL.md", "assets/grantexec-icon.png")
+MEMBERS = ("plugin.json", "mcp.json", "skills/grantgpt/SKILL.md", "assets/grantexec-icon.png")
 
 
 class GrantGPTPackageTest(unittest.TestCase):
@@ -85,7 +85,7 @@ class GrantGPTPackageTest(unittest.TestCase):
             qa_interface = details["interface"].copy()
             qa_interface["displayName"] = published["extensions"]["com.openai"]["interface"]["displayName"]
             self.assertEqual(qa_interface, published["extensions"]["com.openai"]["interface"])
-            for path in ("skills/grantgpt-writing/SKILL.md", "assets/grantexec-icon.png"):
+            for path in ("skills/grantgpt/SKILL.md", "assets/grantexec-icon.png"):
                 self.assertEqual(qa.read(path), release.read(path))
 
     def test_guest_archive_can_coexist_with_the_connected_archive(self):
@@ -101,7 +101,7 @@ class GrantGPTPackageTest(unittest.TestCase):
     def test_claude_staging_packages_the_shared_skill_and_only_the_staging_connector(self):
         result = self.build("--claude-staging")
         self.assertEqual(result.returncode, 0, result.stderr)
-        skill = "skills/grantgpt-writing/SKILL.md"
+        skill = "skills/grantgpt/SKILL.md"
         with ZipFile(Path(result.stdout.strip())) as archive:
             self.assertCountEqual(archive.namelist(), [".claude-plugin/plugin.json", ".mcp.json", skill])
             self.assertEqual(archive.read(skill), (self.source / skill).read_bytes())
@@ -119,7 +119,7 @@ class GrantGPTPackageTest(unittest.TestCase):
         result = self.build("--claude")
         self.assertEqual(result.returncode, 0, result.stderr)
         members = {".claude-plugin/plugin.json", ".mcp.json", "README.md", "LICENSE",
-                   ".claude-plugin/icon.png", "skills/grantgpt-writing/SKILL.md"}
+                   ".claude-plugin/icon.png", "skills/grantgpt/SKILL.md"}
         self.assertEqual({p.relative_to(self.source).as_posix() for p in self.source.rglob("*") if p.is_file()}, members)
         with ZipFile(Path(result.stdout.strip())) as archive:
             self.assertCountEqual(archive.namelist(), members)

@@ -4,7 +4,7 @@ GrantGPT brings GrantExec grant data and applicant profiles into a customer's AI
 
 ## Named grant workflows
 
-From a grant in GrantExec, **Write with GrantGPT® → Check eligibility** opens an editable request in the chosen assistant. For each named workflow the platform supplies an authored prompt that preserves the original workflow’s deliverable, grant title, external grant ID, and selected profile ID. The shared skill calls `get_grant_application_context` for that grant and profile, including when the user has several profiles. It resolves an access issue before using applicant facts. Open-ended writing has its own launch prompt. [Authored prompts](https://github.com/GrantExec/grantexec-platform/blob/main/config/locales/grant_gpt_workflow_prompts.en.yml) · [Shared writing skill](plugins/grantgpt/skills/grantgpt-writing/SKILL.md)
+From a grant in GrantExec, **Write with GrantGPT® → Check eligibility** opens an editable request in the chosen assistant. For each named workflow the platform supplies an authored prompt that preserves the original workflow’s deliverable, grant title, external grant ID, and selected profile ID. The shared skill calls `get_grant_application_context` for that grant and profile, including when the user has several profiles. It resolves an access issue before using applicant facts. Open-ended writing has its own launch prompt. [Authored prompts](https://github.com/GrantExec/grantexec-platform/blob/main/config/locales/grant_gpt_workflow_prompts.en.yml) · [Shared writing skill](plugins/grantgpt/skills/grantgpt/SKILL.md)
 
 The task determines what the assistant needs to read. For work on an application, it uses the draft, notes, CV, private template, or reviewer comments the customer attaches, pastes, or identifies in this conversation. A customer can reply with just the requested file. For funder requirements, it can open the linked notice or follow an official landing page to the application instructions. If those sources are insufficient and search is available, it searches with public opportunity details, opens the official result, and verifies the opportunity and any published cycle. Applicant details and GrantExec identifiers stay out of search queries. The platform supplies source links. Reading the linked content depends on the host.
 
@@ -59,7 +59,7 @@ The builder prints each ZIP path under `tmp/`. CI runs these commands on pull re
 | --- | --- |
 | ChatGPT listing, starters, version, reviewer cases | [Plugin manifest](plugins/chatgpt/plugin.json) |
 | Claude listing, connector, and license | [Installable plugin](plugins/grantgpt/) |
-| Assistant behavior and grant-writing instructions | [GrantGPT writing skill](plugins/grantgpt/skills/grantgpt-writing/SKILL.md) |
+| Assistant behavior and grant-writing instructions | [GrantGPT writing skill](plugins/grantgpt/skills/grantgpt/SKILL.md) |
 | Production MCP connection bundled with ChatGPT | [MCP manifest](plugins/chatgpt/mcp.json) |
 | Archive contents and QA variants | [Packager](bin/package-grantgpt) and [package tests](test/ci/test_grantgpt_package.py) |
 | MCP tools, OAuth, signup, grant toolbar and launch prompts | [GrantExec Platform](https://github.com/GrantExec/grantexec-platform) |

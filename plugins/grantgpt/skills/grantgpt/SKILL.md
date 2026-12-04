@@ -1,5 +1,5 @@
 ---
-name: grantgpt-writing
+name: grantgpt
 description: Preview grants, start a GrantExec organization profile, explore your matches, check eligibility, and prepare a grant application. Use the funder’s notice and your own materials to build checklists, draft proposal sections and staff résumés, or review a draft before submission.
 ---
 

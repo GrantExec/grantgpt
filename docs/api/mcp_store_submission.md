@@ -10,7 +10,7 @@ The ChatGPT package combines the [ChatGPT manifests](../../plugins/chatgpt/) wit
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `plugin.json`                      | Listing copy, starter prompts, version, release notes, reviewer scenarios, and walkthrough link                      |
 | `mcp.json`                         | Production connection to `/grantgpt`, with guest access and dynamic OAuth client registration for connected accounts |
-| `skills/grantgpt-writing/SKILL.md` | Instructions for grant discovery, profile setup, and grant-writing workflows                                         |
+| `skills/grantgpt/SKILL.md` | Instructions for grant discovery, profile setup, and grant-writing workflows                                         |
 | `assets/grantexec-icon.png`        | GrantExec icon used in the listing and composer                                                                      |
 
 1. Update the relevant source files in a PR. Increment the manifest version and describe the customer-facing changes in `release_notes`.
@@ -51,7 +51,7 @@ Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the 
    bin/package-grantgpt --guest-qa-app plugin_asdk_app_6b0c7268ad2c8191af419420f65a0d86
    ```
 
-   On each private listing, check **Apps 1** shows the intended hosted server and **Skills 1** shows `grantgpt-writing`. The product labels and archive version alone cannot verify this binding.
+   On each private listing, check **Apps 1** shows the intended hosted server and **Skills 1** shows `grantgpt`. The product labels and archive version alone cannot verify this binding.
 
 5. In fresh chats, exercise these boundaries. Expand ChatGPT's **Used…** activity and inspect the tool and the named connector. A correctly formatted answer, a web result, or another previously installed connector can mask a broken QA mapping.
 

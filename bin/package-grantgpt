@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "plugins/grantgpt"
 CHATGPT = ROOT / "plugins/chatgpt"
 ICON = ".claude-plugin/icon.png"
-SKILL = "skills/grantgpt-writing/SKILL.md"
+SKILL = "skills/grantgpt/SKILL.md"
 CLAUDE_CONFIG = (".claude-plugin/plugin.json", ".mcp.json")
 
 
