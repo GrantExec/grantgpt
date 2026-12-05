@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "grantgpt",
-  "version": "1.4.6",
+  "version": "1.4.8",
   "description": "Find funding with GrantGPT® from GrantExec. Preview grants, start an organization profile, or use a grant from your profile to prepare an application.",
   "author": {
     "name": "GrantExec",
@@ -60,7 +60,7 @@
               "description": "Choose a profile from the grant-fit starter.",
               "prompt": "Help me evaluate a grant I’m considering against my organization’s capacity and goals.",
               "tools_triggered": "list_profiles, get_grant_application_context",
-              "expected_behavior": "With multiple accessible profiles, expect one picker and no duplicate list in the assistant’s reply. Select a row on page two. In text-only chat, ask for more and select the second numbered choice on the new page. Verify the assistant asks only for the missing grant. Supply GrantExec grant ID dbeb6a2f-3955-484a-a91c-c4deaafd5dd6 and verify the context call uses that grant ID and the selected row’s profile ID."
+              "expected_behavior": "With multiple accessible profiles, expect one picker and no duplicate list in the assistant’s reply. Select a row on page two. In text-only chat, ask for more and select the second numbered choice on the new page. When a grant is still needed, expect one grant selection surface for the chosen profile. Browse Saved Grants or Grant Prospects. Verify the original question and selected external grant and profile IDs on the context call. In card mode check the adjacent transcript for duplicate rows. Repeat with a grant supplied upfront and verify direct continuation."
             },
             {
               "description": "Assess fit using the connected organization.",
@@ -114,7 +114,7 @@
         "demo_recording_url": "https://drive.google.com/file/d/10iTzR1A0h_NJgDk_45narmOiC_NqBqdG/view"
       },
       "publication": {
-        "release_notes": "Search or browse your organization profiles and select one to continue your original task. In text-only chat, choose from numbered names and locations."
+        "release_notes": "Choose your organization, then evaluate a grant your team saved or one GrantExec matched to your profile. You can also bring your own grant."
       }
     }
   }
