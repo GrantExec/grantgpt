@@ -23,8 +23,7 @@ def configure_browser_qa(files, manifest, app_id, guest):
     manifest["name"] = "grantgpt-staging-guest-qa" if guest else "grantgpt-staging-browser-qa"
     details = manifest["extensions"]["com.openai"]
     details["apps"] = "./.app.json"
-    label = "Guest QA" if guest else "Browser QA"
-    details["interface"]["displayName"] = f"GrantGPT {manifest['version']} {label}"
+    details["interface"]["displayName"] = "GrantGPT® Staging (Guest)" if guest else "GrantGPT® Staging"
     # ChatGPT web binds to an existing hosted app. Publisher review cases
     # refer to the bundled MCP server, which this private ZIP does not contain.
     del details["review"]
