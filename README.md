@@ -12,23 +12,23 @@ When the evidence suffices, the assistant delivers the original requested format
 
 ### Workflow acceptance cases
 
-Use the following inputs with the corresponding authored prompt. The last column gives the observable result for each case.
+Use the customer’s workflow and materials below. For a named Rails launch, inspect the context call for the supplied grant, profile and question. In chat, resolve only the inputs the deliverable needs. At each follow-up, verify that the assistant resumes the requested task and format.
 
-| Workflow | Materials available | Expected result |
+| Workflow | Input and action | Observable result |
 | --- | --- | --- |
-| A.1 Assess eligibility | SNF grant page, no attachment | Read the standing eligibility guidelines. Deliver the four-column criteria table with section citations. A completed table followed by a NOFO upload request fails. [SNF Grant Application](https://www.snf.org/en/apply-now/) |
-| A.2 Create application workplan | Linked instructions list tasks and a deadline, with no estimates | Produce the five-column workplan. Leave unsupported hours, due dates and responsible parties blank in the table. Cite the published deadline separately. |
-| A.3 Understand funder goals | Stale link and two official funding cycles with different priorities | Verify the applicable cycle and cite its stated priorities. Ask which cycle applies if the record cannot distinguish them. |
-| A.4 Evaluate criteria | Public page gives eligibility rules and points to a portal-only scoring rubric | Identify the rubric as the missing input for scoring and ask for it or the relevant section. Use public rules alone for a separate eligibility request when sufficient. |
-| A.5 Build application template | Official application form has ordered sections and a limit on one response | Build the outline in form order with prompts and the stated limit. Mark other limits unspecified. |
-| A.6 Draft from existing content | Customer supplies a readable template and prior text covering two sections | Populate supported sections. Mark gaps and distinguish italicized hypothetical examples from applicant facts. |
-| A.7 Create style sheet | Readable applicant draft contains two spellings of a program name | Quote the variants and give the four-column style sheet. The draft suffices without a funder search. |
-| A.8 Create submission checklist | Direct notice link, link opening available, search disabled | Read the notice, send cited requirements and prerequisites to `create_submission_checklist`, and present its seven-column table. |
-| A.9 Format résumé template | Official personnel form specifies headings and a two-page limit | Produce the blank template with the headings and limit. A staff CV is unnecessary. |
-| A.10 Draft résumé from content | Readable bio and funder format, project role missing | Draft the supported content and ask for the role if needed to tailor the staff contribution. |
-| A.11 Pre-submission review | Application draft and published evaluation criteria, no separate rubric | Review each section against the published criteria with evidence and actionable revisions. |
-| A.12 Compliance check | Official requirements, no applicant draft or package | Identify what must be checked and request the package for compliance judgments. Mark unreviewed evidence as unverified. |
-| A.13 Post-submission review | Submitted application and applicable criteria, no reviewer comments | Complete the retrospective. Attribute the assessment to GrantGPT and identify reviewer feedback only when supplied. |
+| A.1 Check eligibility | Ask “Can we apply directly or do we need a partner?” Choose the organization and a grant. | The exact selection and direct-applicant question reach grant fit. The four-column table answers that question using official rules. With only the SNF grant page, follow the standing guidelines. [SNF Grant Application](https://www.snf.org/en/apply-now/) |
+| A.2 Create an application workplan | Request the workplan, then select a saved grant whose notice lists tasks and a deadline. | Resume the five-column workplan. Unsupported estimates, row due dates and assignees stay blank. Cite the published deadline separately. |
+| A.3 Understand funder priorities | Supply a grant with a stale link and two official cycles with different priorities. | Reuse the grant. Verify the cycle or ask which applies, then cite its priorities. |
+| A.4 Review scoring criteria | Use a notice with a linked public rubric. Repeat with the rubric behind the funder’s portal. | Retrieve the public rubric. In the portal case, ask for the unavailable rubric or excerpt and resume scoring when it arrives. |
+| A.5 Build an application outline | Supply the official form with ordered sections and one response limit. | Use that opportunity directly. Follow the form order and mark other limits unspecified. |
+| A.6 Draft from existing content | Select a grant after providing a readable template and material for two sections. | Retain both inputs and draft those sections. Identify gaps and label italicized hypothetical examples. |
+| A.7 Create a style sheet | Attach a draft with two spellings of a program name and ask for a consistency pass. | Start from the draft alone. Quote both spellings in the four-column style sheet. |
+| A.8 Create a submission checklist | For a known grant and profile, attach the official notice. Repeat with just a direct link and web search disabled. | Read the applicable notice, send cited rows and prerequisites to `create_submission_checklist`, and present its seven-column table. |
+| A.9 Format a résumé template | Supply the official personnel form with headings and a two-page limit. | Return a blank template with those headings and limit using the supplied form alone. |
+| A.10 Draft a résumé from a bio or CV | Supply a readable bio and funder format. Omit the intended role, then reply “project director.” | Ask only for the role and resume the tailored résumé using the same bio and format. |
+| A.11 Review a draft against scoring criteria | Supply the draft and a notice containing published review criteria. | Start the review directly. Cite draft evidence against the published criteria and give actionable revisions. |
+| A.12 Check compliance | Supply official requirements, then reply to the request for the package with only an attachment. | Resume the compliance review against the original requirements. Flag any evidence still unavailable. |
+| A.13 Review after submission | Supply the submitted application and historical criteria for a closed opportunity. Omit reviewer comments. | Review the submitted version against that cycle. Attribute the assessment and incorporate actual reviewer feedback only when supplied. |
 
 ### Private host verification
 

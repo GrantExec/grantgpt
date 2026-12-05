@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "grantgpt",
-  "version": "1.4.3",
+  "version": "1.4.8",
   "description": "Find funding with GrantGPT® from GrantExec. Preview grants, start an organization profile, or use a grant from your profile to prepare an application.",
   "author": {
     "name": "GrantExec",
@@ -57,6 +57,12 @@
               "expected_output_url": "https://www.nj.gov/dca/dhcr/offices/pdf/Small%20Cities%20RFP%20Guidelines%20SFY26_FFY25.pdf"
             },
             {
+              "description": "Choose a profile from the grant-fit starter.",
+              "prompt": "Help me evaluate a grant I’m considering against my organization’s capacity and goals.",
+              "tools_triggered": "list_profiles, show_grant_picker, list_grant_choices (text fallback), get_grant_application_context",
+              "expected_behavior": "With multiple accessible profiles, expect one picker and no duplicate list in the assistant’s reply. Select a row on page two. In text-only chat, ask for more and select the second numbered choice on the new page. When a grant is still needed, expect one grant selection surface for the chosen profile. Browse Saved Grants or Grant Prospects. Verify the original question and selected external grant and profile IDs on the context call. In card mode check the adjacent transcript for duplicate rows. Repeat with a grant supplied upfront and verify direct continuation."
+            },
+            {
               "description": "Assess fit using the connected organization.",
               "prompt": "Can our organization apply for GrantExec grant dbeb6a2f-3955-484a-a91c-c4deaafd5dd6? What do you already know about us, and what still needs checking?",
               "tools_triggered": "list_profiles, get_grant_application_context, assess_eligibility",
@@ -108,7 +114,7 @@
         "demo_recording_url": "https://drive.google.com/file/d/10iTzR1A0h_NJgDk_45narmOiC_NqBqdG/view"
       },
       "publication": {
-        "release_notes": "Choose a writing task for a grant, compare your matches, or start a checklist from a saved grant’s deadline. Submission checklists include cited requirements and prerequisites from the funder’s instructions."
+        "release_notes": "Choose your organization, then evaluate a grant your team saved or one GrantExec matched to your profile. You can also bring your own grant."
       }
     }
   }
