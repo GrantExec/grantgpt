@@ -64,6 +64,8 @@ Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the 
    | Platform handoff | From the grant toolbar, open the checklist for the New Jersey Small Cities CDBG grant. Before sending, verify the new version is selected and the grant, authorized profile and requested task survived the handoff. Verify the expected staging connector, seven checklist columns, citations to the notice and the Public Facilities deadline. |
    | Missing draft    | Open a separate draft-review workflow with that same profile and no attachment. Confirm it requests the draft and never invents a review.                                                                                                                                                                                                        |
 
+Run the [shared hosted acceptance cases](grantgpt_customer_journeys.md) for the picker, match comparison, preview, saved deadlines, and checklist.
+
 Record the version, package digest, environment, connection state, tool source, chat URLs and result. Save review screenshots locally under `~/Desktop/<ticket-id>/`. Use synthetic QA data and omit OAuth codes and signup links from shared evidence. If the private listing shows only its skill or ChatGPT uses another connector, inspect the manifest pointer and hosted app mapping, rebuild, import and repeat. Test the published production listing separately once available.
 
 See OpenAI's [packaging reference](https://developers.openai.com/plugins/build/plugins) and [ChatGPT testing guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).

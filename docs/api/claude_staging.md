@@ -11,4 +11,6 @@ To validate the packaged files locally, extract the ZIP into an empty directory 
 3. Ask “Show me my saved GrantExec profiles and matches.” Check which scopes the consent screen offers before authorizing. Customer reads need `mcp:read`. Record any requested write scope for platform review.
 4. With the intended synthetic staging account connected, verify the returned profile and first match against the same account in staging. Record the scope, tool source, and outcome. Keep OAuth codes, tokens, and signup links out of the evidence.
 
+Run the [shared hosted acceptance cases](grantgpt_customer_journeys.md) in fresh chats with the installed candidate.
+
 Use the [Claude plugin testing guide](https://claude.com/docs/plugins/build) for the host installation steps.
