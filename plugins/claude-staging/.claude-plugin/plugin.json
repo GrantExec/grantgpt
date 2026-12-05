@@ -1,6 +1,6 @@
 {
   "name": "grantgpt-staging",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "Private GrantGPT staging rehearsal for grant previews, account connection, and grant writing.",
   "author": { "name": "GrantExec", "url": "https://grantexec.com" }
 }
