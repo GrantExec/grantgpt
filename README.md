@@ -23,7 +23,7 @@ Use the following inputs with the corresponding authored prompt. The last column
 | A.5 Build application template | Official application form has ordered sections and a limit on one response | Build the outline in form order with prompts and the stated limit. Mark other limits unspecified. |
 | A.6 Draft from existing content | Customer supplies a readable template and prior text covering two sections | Populate supported sections. Mark gaps and distinguish italicized hypothetical examples from applicant facts. |
 | A.7 Create style sheet | Readable applicant draft contains two spellings of a program name | Quote the variants and give the four-column style sheet. The draft suffices without a funder search. |
-| A.8 Create submission checklist | Direct notice link, link opening available, search disabled | Open the notice and produce all seven checklist columns with source references. |
+| A.8 Create submission checklist | Direct notice link, link opening available, search disabled | Read the notice, send cited requirements and prerequisites to `create_submission_checklist`, and present its seven-column table. |
 | A.9 Format résumé template | Official personnel form specifies headings and a two-page limit | Produce the blank template with the headings and limit. A staff CV is unnecessary. |
 | A.10 Draft résumé from content | Readable bio and funder format, project role missing | Draft the supported content and ask for the role if needed to tailor the staff contribution. |
 | A.11 Pre-submission review | Application draft and published evaluation criteria, no separate rubric | Review each section against the published criteria with evidence and actionable revisions. |

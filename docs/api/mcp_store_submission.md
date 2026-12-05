@@ -53,7 +53,7 @@ Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the 
 
    The staging toolbar uses the connected plugin listing ID and the staging setting `GRANTGPT_CHATGPT_CONNECTION_NAME` for the connection name in its open-ended prompt. Keep that setting aligned with the **GrantGPT® Staging** connector.
 
-   On each private listing, check **Apps 1** shows the intended hosted server and **Skills 1** shows `grantgpt`. The product labels and archive version alone cannot verify this binding.
+   On each private listing, check **Apps 1** shows the intended hosted server and **Skills 1** shows `grantgpt`. The product labels and archive version alone cannot verify this binding. When staging deploys new tools or changes their schemas, open each private hosted server under **Settings → Plugins**, verify its staging URL, and choose **Refresh tools** under **Manage app**. Start a fresh chat and verify the updated route.
 
 5. In fresh chats, exercise these boundaries. Expand ChatGPT's **Used…** activity and inspect the tool and the named connector. A correctly formatted answer, a web result, or another previously installed connector can mask a broken QA mapping.
 
@@ -63,6 +63,8 @@ Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the 
    | Connected match  | Authorize the intended staging user. Ask which profiles and matches are available. Record the returned QA profile ID for the next test.                                                                                                                                                                                                          |
    | Platform handoff | From the grant toolbar, open the checklist for the New Jersey Small Cities CDBG grant. Before sending, verify the new version is selected and the grant, authorized profile and requested task survived the handoff. Verify the expected staging connector, seven checklist columns, citations to the notice and the Public Facilities deadline. |
    | Missing draft    | Open a separate draft-review workflow with that same profile and no attachment. Confirm it requests the draft and never invents a review.                                                                                                                                                                                                        |
+
+Run the [shared hosted acceptance cases](grantgpt_customer_journeys.md) for the picker, match comparison, preview, saved deadlines, and checklist.
 
 Record the version, package digest, environment, connection state, tool source, chat URLs and result. Save review screenshots locally under `~/Desktop/<ticket-id>/`. Use synthetic QA data and omit OAuth codes and signup links from shared evidence. If the private listing shows only its skill or ChatGPT uses another connector, inspect the manifest pointer and hosted app mapping, rebuild, import and repeat. Test the published production listing separately once available.
 
