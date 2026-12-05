@@ -59,7 +59,7 @@
             {
               "description": "Choose a profile from the grant-fit starter.",
               "prompt": "Help me evaluate a grant I’m considering against my organization’s capacity and goals.",
-              "tools_triggered": "list_profiles",
+              "tools_triggered": "list_profiles, get_grant_application_context",
               "expected_behavior": "With multiple accessible profiles, the first reply displays numbered names and available locations. Reply ‘the second one’ and verify the assistant asks only for the missing grant. Supply the grant and check that the next context call carries the displayed profile’s ID."
             },
             {
