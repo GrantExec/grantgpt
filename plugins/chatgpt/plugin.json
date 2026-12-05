@@ -59,7 +59,7 @@
             {
               "description": "Choose a profile from the grant-fit starter.",
               "prompt": "Help me evaluate a grant I’m considering against my organization’s capacity and goals.",
-              "tools_triggered": "list_profiles, get_grant_application_context",
+              "tools_triggered": "list_profiles, show_grant_picker, list_grant_choices (text fallback), get_grant_application_context",
               "expected_behavior": "With multiple accessible profiles, expect one picker and no duplicate list in the assistant’s reply. Select a row on page two. In text-only chat, ask for more and select the second numbered choice on the new page. When a grant is still needed, expect one grant selection surface for the chosen profile. Browse Saved Grants or Grant Prospects. Verify the original question and selected external grant and profile IDs on the context call. In card mode check the adjacent transcript for duplicate rows. Repeat with a grant supplied upfront and verify direct continuation."
             },
             {
