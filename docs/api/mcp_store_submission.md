@@ -53,7 +53,7 @@ Use the GrantExec QA ChatGPT account and a staging GrantExec identity. Keep the 
 
    The staging toolbar uses the connected plugin listing ID and the staging setting `GRANTGPT_CHATGPT_CONNECTION_NAME` for the connection name in its open-ended prompt. Keep that setting aligned with the **GrantGPT® Staging** connector.
 
-   On each private listing, check **Apps 1** shows the intended hosted server and **Skills 1** shows `grantgpt`. The product labels and archive version alone cannot verify this binding.
+   On each private listing, check **Apps 1** shows the intended hosted server and **Skills 1** shows `grantgpt`. The product labels and archive version alone cannot verify this binding. When staging deploys new tools or changes their schemas, open each private hosted server under **Settings → Plugins**, verify its staging URL, and choose **Refresh tools** under **Manage app**. Start a fresh chat and verify the updated route.
 
 5. In fresh chats, exercise these boundaries. Expand ChatGPT's **Used…** activity and inspect the tool and the named connector. A correctly formatted answer, a web result, or another previously installed connector can mask a broken QA mapping.
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "grantgpt",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Find funding with GrantGPT® from GrantExec. Preview grants, start an organization profile, or use a grant from your profile to prepare an application.",
   "author": {
     "name": "GrantExec",
