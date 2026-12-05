@@ -11,7 +11,7 @@
     "com.openai": {
       "interface": {
         "displayName": "GrantGPT",
-        "shortDescription": "Find and apply for grant funding",
+        "shortDescription": "Find & apply for grant funding",
         "longDescription": "Looking for funding? Tell GrantGPT® about your organization and the work you want to fund. Preview grant opportunities before signing up. Start your profile in the conversation, then create your account and save your prefilled profile in GrantExec.\n\nAlready use GrantExec? Connect your account to explore your matches. Open a grant from GrantExec to check eligibility, create a submission checklist, or review your draft against the funder’s scoring criteria.",
         "developerName": "GrantExec",
         "category": "Productivity",

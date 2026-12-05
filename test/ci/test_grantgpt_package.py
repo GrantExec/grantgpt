@@ -132,6 +132,15 @@ class GrantGPTPackageTest(unittest.TestCase):
                 "mcpServers": {"grantexec": {"type": "http", "url": "https://platform.grantexec.com/grantgpt"}}
             })
 
+    def test_rejects_a_subtitle_over_the_publisher_limit(self):
+        path = self.chatgpt / "plugin.json"
+        manifest = json.loads(path.read_bytes())
+        manifest["extensions"]["com.openai"]["interface"]["shortDescription"] = "x" * 31
+        path.write_text(json.dumps(manifest))
+        result = self.build()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("subtitle must be 30 characters or fewer", result.stderr)
+
     def test_invalid_endpoint_preserves_the_last_good_archive(self):
         original = self.successful_build()
         path = self.chatgpt / "mcp.json"

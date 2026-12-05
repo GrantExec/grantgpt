@@ -47,6 +47,8 @@ def build(browser_qa_app=None, guest=False):
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?", version):
         raise ValueError("Expected a release version such as 1.3.1 or 1.4.0-rc.1")
     details = manifest["extensions"]["com.openai"]
+    if len(details["interface"]["shortDescription"]) > 30:
+        raise ValueError("ChatGPT listing subtitle must be 30 characters or fewer")
     for key in ("logo", "composerIcon"):
         if details["interface"][key].removeprefix("./") not in files:
             raise ValueError(f"Missing packaged asset for {key}")
