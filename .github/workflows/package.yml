@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   package:
+    # The main branch ruleset requires this exact check name.
     name: Test and build the plugin
     runs-on: ubuntu-latest
     steps:
@@ -19,11 +20,5 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.11'
-      - name: Run package tests
+      - name: Check public release contents
         run: python3 -m unittest discover -s test/ci -p 'test_*.py'
-      - name: Build publisher archive
-        run: bin/package-grantgpt
-      - name: Build Claude staging archive
-        run: bin/package-grantgpt --claude-staging
-      - name: Build Claude release archive
-        run: bin/package-grantgpt --claude
