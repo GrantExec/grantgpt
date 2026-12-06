@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "grantexec-staging": {
-      "type": "http",
-      "url": "https://staging.grantexec.com/grantgpt"
-    }
-  }
-}
