@@ -6,9 +6,14 @@ GrantGPT helps you find funding and decide whether an opportunity fits your orga
 
 1. Add GrantGPT to Claude. Open **Connectors** on the plugin page and add the GrantExec connector. In a managed workspace, an owner may need to enable it first.
 2. Try “Show me grant previews for a rural library in Colorado.” You can explore limited previews before signing in to GrantExec.
-3. To see personalized matches, ask “Which of my GrantExec matches should I look at first?” Sign in to GrantExec when prompted and choose the profile you want to use. Available matches depend on your profile and plan.
+3. Ask “Show me the federal market dashboard” to see weekly funding and agency totals, then switch to **U.S. market** to explore open programs by state. Both dashboards and text answers about market totals are available before signup and with zero saved profiles.
+4. To see personalized matches, ask “Which of my GrantExec matches should I look at first?” Sign in to GrantExec when prompted and choose the profile you want to use. Available matches depend on your profile and plan.
+5. Ask “Which foundations funded libraries in Colorado?” to explore historical awards. To start from the funders themselves, ask “Find foundations headquartered in Colorado that accept unsolicited requests.” Select **Show past awards** on a foundation to see its giving history.
+6. Ask “Show my saved foundations” and choose your organization if prompted. Combine relationship stage with headquarters, giving or application filters. Expand a foundation to review its saved details. Ask for past awards when you want to research its giving history.
+7. Ask “Show my saved grants” or “Browse my prospects.” Search by keyword, turn on Strict Mode or select filters. Prospects also supports score, read status and review status. Choose **Continue in text** to carry the same search and page into chat.
+8. Ask “Show my dashboard” to see your combined grant pipeline. Search for a profile to review its figures and activity.
 
-If you’re new to GrantExec, you can ask GrantGPT to help start an organization profile. With your agreement, GrantExec temporarily stores the answers and gives you a signup link. Review and save the profile in GrantExec.
+Ask GrantGPT to start an organization profile. Review and edit the details in the card, then choose **Continue to GrantExec**. Guests complete signup on the website. Signed-in users can review and save a new profile there. Authorized staff with write access can also confirm creation directly in the card.
 
 ## Your data
 
