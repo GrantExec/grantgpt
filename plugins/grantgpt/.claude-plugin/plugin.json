@@ -1,7 +1,7 @@
 {
   "name": "grantgpt",
   "displayName": "GrantGPT",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "description": "Explore public U.S. and federal grant market dashboards before signup, preview grants, view your personal dashboard, review saved foundations and their relationship stages, research funding opportunities and past foundation awards, compare your GrantExec matches, and prepare an application using the funder’s notice and your own materials.",
   "author": { "name": "GrantExec", "url": "https://grantexec.com" },
   "homepage": "https://grantexec.com/grant-writing",
