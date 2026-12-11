@@ -1,7 +1,7 @@
 {
   "name": "grantgpt",
-  "displayName": "GrantGPT®",
-  "version": "1.13.9",
+  "displayName": "GrantGPT",
+  "version": "1.13.10",
   "description": "Welcome to the new GrantGPT® experience! Get step-by-step grant writing support in Claude. Connect your GrantExec profile to discover personalized grant matches, explore funding opportunities, research foundations and their giving history, check eligibility, build submission checklists, and review proposals against funder criteria.\n\nNew to GrantExec? Explore live U.S. and federal grant market dashboards, preview opportunities, and build your profile in Claude. Create an account to save it.",
   "author": { "name": "GrantExec", "url": "https://grantexec.com" },
   "homepage": "https://grantexec.com/grant-writing",
