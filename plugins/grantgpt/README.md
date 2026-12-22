@@ -31,10 +31,8 @@ The plugin connects your assistant to GrantExec at `https://platform.grantexec.c
 - **Search.** Your assistant sends search terms and filters to GrantExec. Even a search for public grants can reveal a planned project.
 - **Starting from GrantExec.** When you choose **Write with GrantGPT®**, the request that opens in your assistant can include the grant title, organization name, identifiers and source links.
 - **Grant and profile details.** Your assistant can send identifiers for the grant and organization you select. GrantExec can return grant information and profile details you have permission to access, such as your mission and funding goals. Creating a profile can send the information you enter.
-- **Writing and review.** The writing tools can ask which grant and profile to use and whether you have supporting material. They do not ask for your exact question, draft, résumé or reviewer comments. Your assistant uses those materials in the conversation to prepare its answer.
+- **Writing and review.** GrantGPT® can ask which grant and organization to use and whether you have supporting material. Your assistant uses your question, draft, résumé or reviewer comments in the conversation. The writing tools don’t need a copy of that content.
 - **Checklists.** For an interactive checklist, your assistant sends public funder requirements and citations to GrantExec. For uploads, private documents, mixed sources or material whose public status is unclear, the assistant should send only your selected profile ID to check access, then prepare the checklist in chat without sending the entries or citations.
-
-This guide describes version 1.14.1 with the updated GrantExec connector. Older or cached tools may still request text from your materials. If a writing tool asks to send private text, pause and check your connection with your administrator or GrantExec support.
 
 Only share information your organization allows. Your AI provider’s data policies and your organization’s settings apply to the conversation. Review the final application before submitting it.
 
