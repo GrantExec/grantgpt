@@ -36,4 +36,4 @@ The plugin connects your assistant to GrantExec at `https://platform.grantexec.c
 
 Only share information your organization allows. Your AI provider’s data policies and your organization’s settings apply to the conversation. Review the final application before submitting it.
 
-[GrantExec Trust Center](https://trust.grantexec.com/) · [GrantExec support](https://grantexec.com/contact) · [Privacy policy](https://eunasolutions.com/privacy-policy/) · [Terms and conditions](https://grantexec.com/terms-and-conditions)
+[GrantExec support](https://grantexec.com/contact) · [Privacy policy](https://eunasolutions.com/privacy-policy/) · [Terms and conditions](https://grantexec.com/terms-and-conditions)
